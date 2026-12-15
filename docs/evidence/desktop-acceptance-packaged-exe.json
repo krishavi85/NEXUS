@@ -1,0 +1,117 @@
+{
+  "home": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-desktop-acc-u_ft_no_",
+  "argv": [
+    "<repo>/build/dist/NEXUS/NEXUS.exe",
+    "--data-dir",
+    "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-desktop-acc-u_ft_no_",
+    "--test-cdp-port",
+    "52445"
+  ],
+  "results": [
+    {
+      "check": "desktop window reachable via WebView2 CDP",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "NEXUS UI authenticated inside embedded WebView2",
+      "ok": true,
+      "detail": "http://127.0.0.1:52449/"
+    },
+    {
+      "check": "window title",
+      "ok": true,
+      "detail": "NEXUS \u2014 AI Development Command Center"
+    },
+    {
+      "check": "loopback origin",
+      "ok": true,
+      "detail": "http://127.0.0.1:52449/"
+    },
+    {
+      "check": "version shown in window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "running in Edge WebView2 (Edg/)",
+      "ok": true,
+      "detail": "me/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "check": "navigation blocked: http://example.invalid/",
+      "ok": true,
+      "detail": "http://127.0.0.1:52449/"
+    },
+    {
+      "check": "navigation blocked: http://127.0.0.1:9/",
+      "ok": true,
+      "detail": "http://127.0.0.1:52449/"
+    },
+    {
+      "check": "navigation blocked: https://example.com/",
+      "ok": true,
+      "detail": "http://127.0.0.1:52449/"
+    },
+    {
+      "check": "window.open blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no Python functions exposed to page (js_api empty)",
+      "ok": true,
+      "detail": "{'apiKeys': [], 'postMessage': True}"
+    },
+    {
+      "check": "INFO web-message channel present (pywebview confirm/alert transport)",
+      "ok": true,
+      "detail": "postMessage=True; only window-move/messagebox/console reachable with empty js_api"
+    },
+    {
+      "check": "second instance refused (exit 3)",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "check": "top-level window titled NEXUS found",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "process exits after window close",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "check": "window state persisted",
+      "ok": true,
+      "detail": "{'x': 120, 'y': 90, 'width': 1100, 'height': 720, 'maximized': False}"
+    },
+    {
+      "check": "no orphan process left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no orphaned child processes (msedgewebview2 etc.)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "log contains no session token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "navigation guard logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "clean-stop logged",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

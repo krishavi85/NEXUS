@@ -1,0 +1,142 @@
+[
+  {
+    "check": "version shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "field error: name",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "field error: not git repo",
+    "ok": true,
+    "detail": "This folder is not a Git repository. Run 'git init' and make a first commit, then retry."
+  },
+  {
+    "check": "registered with spaces name",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "tests parsed to argv",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "pipeline: inspection NOT REQUESTED",
+    "ok": true,
+    "detail": "01 / Owner authorization | PASSED | 02 / Claude Code engineering | PASSED | 03 / Independent tests | FAILED | 04 / Browser & API inspection | NOT REQUESTED | 05 / Review and owner acceptance | AWAITING REVIEW"
+  },
+  {
+    "check": "pipeline: tests FAILED",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "pipeline: review AWAITING REVIEW",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "untracked file listed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "binary listed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "binary typed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "modified listed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "deleted listed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "rename from",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "rename to",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "rename tag",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "not-requested shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "failed test shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "secret redacted in preview",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "sha256 shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "stand-in engineer labelled honestly",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "inspection not shown as passed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "JSON export works",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "diagnostics: no live ChatGPT",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "diagnostics: no email leaked",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "preference persisted",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "mobile: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "no JavaScript page errors",
+    "ok": true,
+    "detail": ""
+  }
+]

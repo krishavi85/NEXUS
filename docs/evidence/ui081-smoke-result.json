@@ -1,0 +1,132 @@
+[
+  {
+    "check": "version shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "pasted JSON is one command",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "exact executable and arguments shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "malformed JSON explained",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "shell operator refused",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "missing program shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "invalid configuration blocks the run",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "changed configuration withdraws approval",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "infrastructure failure is not another round",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "accept refused before verification",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "category and recovery shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "counters shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "retry did not call the engineer",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "retry counted and passing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "earlier report kept",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "Markdown export is marked UTF-8",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "delivery closed before acceptance",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "preview lists the changed file",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "preview changes nothing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "commit leaves main alone",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "merged and verified",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "repository left clean",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "mobile: no horizontal overflow on command",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "mobile: no horizontal overflow on inspection",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "mobile: no horizontal overflow on projects",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "no JavaScript page errors",
+    "ok": true,
+    "detail": ""
+  }
+]

@@ -1,0 +1,181 @@
+{
+  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-claude-acc-1jnu_7z6",
+  "claude": "2.1.346 (Claude Code)",
+  "results": [
+    {
+      "check": "installer: fresh install for acceptance",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "Claude Code available",
+      "ok": true,
+      "detail": "2.1.346 (Claude Code)"
+    },
+    {
+      "check": "installed NEXUS window up with version 0.8.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "registered project with spaces in name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: real Claude run reached a terminal state",
+      "ok": true,
+      "detail": "AWAITING REVIEW after 18s"
+    },
+    {
+      "check": "A: UI showed RUNNING while Claude worked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: worktree isolated (original checkout untouched)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: untracked NOTES.md reported in evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: modified calc.py reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: SHA-256 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: real Claude executable + version recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: Claude exit code 0 recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: independent tests ran and PASSED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: real unittest output captured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: browser/API inspection NOT REQUESTED (not claimed passed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: engineer_run persisted with real exit code/duration",
+      "ok": true,
+      "detail": "{'exit_code': 0, 'duration_seconds': 10.731}"
+    },
+    {
+      "check": "A: Claude's fix exists only in isolated worktree",
+      "ok": true,
+      "detail": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-claude-acc-1jnu_7z6\\data\\worktrees\\Calc-App-1"
+    },
+    {
+      "check": "A: no commit/push made by Claude",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: owner acceptance recorded via UI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: acceptance did not merge/push",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A: app exited and left no NEXUS process",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "restart: task history persisted",
+      "ok": true,
+      "detail": "ACCEPTED"
+    },
+    {
+      "check": "restart: project registry persisted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "restart: evidence report still viewable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B: real Claude run reached a terminal state",
+      "ok": true,
+      "detail": "AWAITING REVIEW after 21s"
+    },
+    {
+      "check": "B: UI showed RUNNING while Claude worked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B: failed independent test detected (FAILED shown)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B: deliberate failure output captured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B: not offered for acceptance as a pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B: correction round happened (2 real Claude rounds)",
+      "ok": true,
+      "detail": "['round-1.json', 'round-2.json']"
+    },
+    {
+      "check": "B: round 2 engineer run recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "backup via installed exe verified",
+      "ok": true,
+      "detail": "{'backup': 'C:\\\\Users\\\\<user>\\\\AppData\\\\Local\\\\Temp\\\\nexus-claude-acc-1jnu_7z6\\\\data\\\\backups\\\\20261213-010358-acceptance', 'verified': True, 'problems': []}"
+    },
+    {
+      "check": "restore refused without exact confirmation",
+      "ok": true,
+      "detail": "{\"error\": \"ConfirmationRequired\", \"message\": \"Restoring replaces the current data. Confirm by supplying exactly: RESTORE"
+    },
+    {
+      "check": "restore with exact confirmation succeeds",
+      "ok": true,
+      "detail": "{\"restored_from\": \"C:\\\\Users\\\\<user>\\\\AppData\\\\Local\\\\Temp\\\\nexus-claude-acc-1jnu_7z6\\\\data\\\\backups\\\\20261213-010358-acceptance\", \"safety_backup\": \"C:\\\\Users\\\\<user>\\\\AppData\\\\Local\\\\Temp\\\\nexus-claude"
+    },
+    {
+      "check": "restore recovered all tasks after deliberate deletion",
+      "ok": true,
+      "detail": "(2, 2)"
+    }
+  ]
+}

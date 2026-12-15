@@ -1,0 +1,156 @@
+name: NEXUS Windows build, installer and credential-free acceptance
+
+# Credential-free CI only. It never uses Claude, ChatGPT or any API key.
+# Live AI acceptance (real Claude Code / Codex) is owner-run: see docs/CI.md.
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  platform-tests:
+    # Platform-independent regression + security tests on Linux and Windows, Python 3.13 and 3.15.
+    # Windows-only tests (junctions, WebView2, registry) skip explicitly elsewhere.
+    name: Unit and security regression (${{ matrix.os }} / Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.13", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - name: Git identity for disposable test repositories
+        run: |
+          git config --global user.email "ci@example.invalid"
+          git config --global user.name "ci"
+      - name: Compile all production sources
+        run: python -m compileall -q nexus_*.py supervisor_*.py tests scripts packaging
+      - name: Full unit/integration suite
+        run: python -m unittest discover -s tests -v
+      - name: Security regression subset (explicit, fails the job on any failure)
+        run: >-
+          python -m unittest -v
+          tests.test_evidence tests.test_evidence_view tests.test_backup tests.test_guard_flow
+          tests.test_nexus_projects tests.test_nexus_server_v08 tests.test_desktop_extras
+
+  windows-package:
+    name: Windows executable, installer and lifecycle (Python 3.15)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+          allow-prereleases: true
+      - name: Git identity for disposable test repositories
+        run: |
+          git config --global user.email "ci@example.invalid"
+          git config --global user.name "ci"
+      - name: Ensure Inno Setup 6 is available
+        shell: pwsh
+        run: |
+          $c = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")
+          if (-not ($c | Where-Object { Test-Path $_ })) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE) { throw "Inno Setup install failed" }
+          }
+          $c | Where-Object { Test-Path $_ } | Select-Object -First 1
+      - name: Build (hash-pinned dependencies, PyInstaller, Inno Setup, checksums, commit stamp)
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build.ps1 -Clean -Python python
+      - name: Verify embedded version and build commit equal this checkout
+        shell: pwsh
+        run: |
+          $head = (git rev-parse HEAD).Trim()
+          $v = (& .\build\dist\NEXUS\nexus-cli.exe --version) -join ""
+          Write-Host $v
+          if ($v -notmatch [regex]::Escape($head.Substring(0,10))) { throw "Embedded commit does not match HEAD $head" }
+          if ($v -match "dirty") { throw "Build was made from a dirty tree" }
+      - name: Verify SHA-256 checksums and portable archive integrity
+        shell: pwsh
+        run: |
+          Set-Location build\release
+          $bad = 0
+          Get-Content SHA256SUMS.txt | ForEach-Object {
+            if ($_ -match '^([0-9a-f]{64})  (NEXUS-[^ ]+\.(exe|zip))$') {
+              $actual = (Get-FileHash $Matches[2] -Algorithm SHA256).Hash.ToLower()
+              if ($actual -ne $Matches[1]) { Write-Error "MISMATCH $($Matches[2])"; $bad++ } else { Write-Host "OK $($Matches[2])" }
+            }
+          }
+          if ($bad) { throw "checksum mismatch" }
+          python -c "import glob, zipfile; name=glob.glob('NEXUS-v*-x64-portable.zip')[0]; z=zipfile.ZipFile(name); assert z.testzip() is None; print(name, len(z.namelist()), 'entries, CRC ok')"
+          $e = Get-FileHash ..\dist\NEXUS\NEXUS.exe -Algorithm SHA256
+          Write-Host "NEXUS.exe $($e.Hash.ToLower())"
+      - name: Frozen executable self-test (authenticated loopback, assets, no window)
+        shell: pwsh
+        run: |
+          $out = "$env:RUNNER_TEMP\frozen-self-test.json"
+          $env:NEXUS_HOME = "$env:RUNNER_TEMP\nexus-selftest-home"
+          .\build\dist\NEXUS\nexus-cli.exe --self-test --output $out
+          if ($LASTEXITCODE) { throw "frozen self-test failed ($LASTEXITCODE)" }
+          Get-Content $out
+      - name: Prerequisite report (WebView2 / Git / Claude Code detection, read-only)
+        shell: pwsh
+        run: |
+          $env:NEXUS_HOME = "$env:RUNNER_TEMP\nexus-prereq-home"
+          .\build\dist\NEXUS\nexus-cli.exe --verify-prerequisites --output "$env:RUNNER_TEMP\prereq.json"
+          Get-Content "$env:RUNNER_TEMP\prereq.json"
+          exit 0   # informational: a runner without WebView2 is reported, not failed
+      - name: Build test-only installer variants (older version, forced-failure rollback)
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build_test_installers.ps1
+      - name: Fetch the published v0.8.0 installer for the real upgrade test
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force build\previous-release | Out-Null
+          gh release download v0.8.0 --pattern "NEXUS-Setup-v0.8.0-x64.exe" --pattern "SHA256SUMS.txt" --dir build\previous-release
+          if ($LASTEXITCODE) { throw "could not fetch the v0.8.0 release" }
+          Set-Location build\previous-release
+          $line = Get-Content SHA256SUMS.txt | Where-Object { $_ -match 'NEXUS-Setup-v0\.8\.0-x64\.exe' } | Select-Object -First 1
+          if ((Get-FileHash NEXUS-Setup-v0.8.0-x64.exe -Algorithm SHA256).Hash.ToLower() -ne $line.Split(" ")[0]) { throw "v0.8.0 checksum mismatch" }
+      - name: Installer lifecycle (install, upgrade, downgrade refusal, rollback, uninstall, reinstall)
+        shell: pwsh
+        run: |
+          $py = ".\build\venv-release\Scripts\python.exe"
+          & $py scripts\acceptance_installer.py "$env:RUNNER_TEMP\installer-acceptance.json"
+          if ($LASTEXITCODE) { throw "installer lifecycle acceptance failed" }
+      - name: Embedded WebView2 window acceptance (informational; needs WebView2 runtime and a desktop session)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Get-Content "$env:RUNNER_TEMP\prereq.json" -Raw | ConvertFrom-Json
+          if (-not $p.desktop_ready) { Write-Host "::warning::SKIPPED: WebView2 runtime not present on this runner; embedded-window acceptance not run"; exit 0 }
+          $py = ".\build\venv-release\Scripts\python.exe"
+          & $py scripts\acceptance_desktop.py "$env:RUNNER_TEMP\desktop-acceptance.json" "$((Resolve-Path .\build\dist\NEXUS\NEXUS.exe).Path)"
+          if ($LASTEXITCODE) { throw "desktop window acceptance failed" }
+      - name: Upload build artifacts (inspectable, not a release)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-windows-build-${{ github.run_id }}
+          path: |
+            build/release/NEXUS-Setup-v*-x64.exe
+            build/release/NEXUS-v*-x64-portable.zip
+            build/release/SHA256SUMS.txt
+            ${{ runner.temp }}/installer-acceptance.json
+            ${{ runner.temp }}/desktop-acceptance.json
+            ${{ runner.temp }}/frozen-self-test.json
+            ${{ runner.temp }}/prereq.json
+          retention-days: 14
+          if-no-files-found: warn

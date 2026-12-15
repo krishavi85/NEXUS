@@ -1,0 +1,35 @@
+#!/bin/sh
+# NEXUS pre-push safeguard (install: copy to .git/hooks/pre-push; see docs/PUBLICATION_SAFETY.md).
+# Blocks: private/backup branches; ANY commit that belongs to the private development history (even under another
+# branch name); commits whose author/committer e-mail is not a GitHub noreply address; force (non-fast-forward)
+# pushes; remote deletions. Allows the clean publication branch.
+ZERO=0000000000000000000000000000000000000000
+fail() { echo "PRE-PUSH BLOCKED: $1" >&2; exit 1; }
+
+PRIVATE_COMMITS=$(git rev-list private/dev-history-DO-NOT-PUSH backup/dev-history-release-hardening-v0.8.0 ^origin/main 2>/dev/null)
+
+while read local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_ref" ] && continue
+  [ "$local_sha" = "$ZERO" ] && fail "remote deletion of $remote_ref is not allowed by this hook (do it manually if intended)"
+  case "$local_ref" in
+    refs/heads/private/*|refs/heads/backup/*) fail "local ref $local_ref is a private/backup branch" ;;
+  esac
+  case "$remote_ref" in
+    refs/heads/private/*|refs/heads/backup/*) fail "remote ref $remote_ref would publish private history" ;;
+  esac
+  if [ "$remote_sha" = "$ZERO" ]; then
+    range="$local_sha ^origin/main"
+  else
+    git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null || fail "non-fast-forward update of $remote_ref (force push) is not allowed"
+    range="$local_sha ^$remote_sha"
+  fi
+  for c in $(git rev-list $range); do
+    for p in $PRIVATE_COMMITS; do
+      [ "$c" = "$p" ] && fail "commit $c belongs to the private development history"
+    done
+    ae=$(git log -1 --format=%ae "$c"); ce=$(git log -1 --format=%ce "$c")
+    case "$ae" in *@users.noreply.github.com) ;; *) fail "commit $c author e-mail is not a GitHub noreply address" ;; esac
+    case "$ce" in *@users.noreply.github.com|noreply@github.com) ;; *) fail "commit $c committer e-mail is not a GitHub noreply address" ;; esac
+  done
+done
+exit 0

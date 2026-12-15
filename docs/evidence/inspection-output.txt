@@ -1,0 +1,43 @@
+PASS installer: fresh install 0
+PASS empty state nav: command opens 
+PASS empty state nav: agents opens 
+PASS empty state nav: inspection opens 
+PASS empty state nav: projects opens 
+PASS empty state nav: security opens 
+PASS empty state nav: settings opens 
+PASS empty state: header refresh works 
+PASS empty state: viewport buttons 
+PASS empty state: settings controls + diagnostics 
+PASS empty state: new-project form opens 
+PASS empty state: editor closes 
+PASS registration refused without explicit consent (backend-enforced) 
+PASS registered with launcher + discovery + quality 
+PASS T1: real Claude run finished AWAITING REVIEW 28s
+PASS T1: application launched from isolated worktree ready
+PASS T1: REAL browser capture happened captured
+PASS T1: route discovery ran in real Chromium ('captured', ['/', '/about'])
+PASS T1: API probe executed against live app [{'path': '/api/health', 'status': 200, 'expected_status': 200, 'state': 'passed'}]
+PASS T1: screenshot file exists 
+PASS T1: evidence shows inspection stages with real states 
+PASS T1: tests passed in evidence 
+PASS T1: modified server.py listed 
+PASS T1: owner acceptance via UI 
+PASS T2: real Claude run finished AWAITING REVIEW 20s
+PASS T2: API contract break detected by independent probe [{'path': '/api/health', 'status': 200, 'expected_status': 200, 'state': 'schema-mismatch', 'missing_keys': ['status']}]
+PASS T2: reviewer does NOT say REVIEW/pass FIX
+PASS T2: UI shows FAILED for inspection 
+PASS T2: acceptance disabled for failing inspection 
+PASS with data nav: command opens 
+PASS with data nav: agents opens 
+PASS with data nav: inspection opens 
+PASS with data nav: projects opens 
+PASS with data nav: security opens 
+PASS with data nav: settings opens 
+PASS with data: header refresh works 
+PASS with data: viewport buttons 
+PASS with data: settings controls + diagnostics 
+PASS with data: new-project form opens 
+PASS with data: editor closes 
+PASS no JavaScript page errors across the whole sweep 
+PASS original repo untouched by both tasks 
+42 checks, 0 failed

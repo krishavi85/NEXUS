@@ -1,0 +1,30 @@
+PASS version shown 
+PASS field error: name 
+PASS field error: not git repo This folder is not a Git repository. Run 'git init' and make a first commit, then retry.
+PASS registered with spaces name 
+PASS tests parsed to argv 
+PASS pipeline: inspection NOT REQUESTED 01 / Owner authorization | PASSED | 02 / Claude Code engineering | PASSED | 03 / Independent tests | FAILED | 04 / Browser & API inspection | NOT REQUESTED | 05 / Review and owner acceptance | AWAITING REVIEW
+PASS pipeline: tests FAILED 
+PASS pipeline: review AWAITING REVIEW 
+PASS untracked file listed 
+PASS binary listed 
+PASS binary typed 
+PASS modified listed 
+PASS deleted listed 
+PASS rename from 
+PASS rename to 
+PASS rename tag 
+PASS not-requested shown 
+PASS failed test shown 
+PASS secret redacted in preview 
+PASS sha256 shown 
+PASS stand-in engineer labelled honestly 
+PASS inspection not shown as passed 
+PASS JSON export works 
+PASS diagnostics: no live ChatGPT 
+PASS diagnostics: no email leaked 
+PASS preference persisted 
+PASS mobile: no horizontal overflow 
+PASS no JavaScript page errors 
+
+28 checks, 0 failed

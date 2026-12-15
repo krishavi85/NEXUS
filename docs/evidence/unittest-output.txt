@@ -1,0 +1,252 @@
+test_explicit_launch_config_accepted (test_app_lifecycle.LaunchValidationTests.test_explicit_launch_config_accepted) ... ok
+test_external_url_conflicts_with_managed_launch (test_app_lifecycle.LaunchValidationTests.test_external_url_conflicts_with_managed_launch) ... ok
+test_invalid_launch_rejected (test_app_lifecycle.LaunchValidationTests.test_invalid_launch_rejected) ... ok
+test_passive_framework_scan (test_app_lifecycle.LaunchValidationTests.test_passive_framework_scan) ... ok
+test_failure_records_exit_code_and_bounded_log (test_app_lifecycle.RealApplicationLifecycleTests.test_failure_records_exit_code_and_bounded_log) ... ok
+test_invalid_app_fails_closed_and_process_cleans_up (test_app_lifecycle.RealApplicationLifecycleTests.test_invalid_app_fails_closed_and_process_cleans_up) ... ok
+test_managed_real_http_server_ready_then_terminated (test_app_lifecycle.RealApplicationLifecycleTests.test_managed_real_http_server_ready_then_terminated) ... ok
+test_reader_rejects_external_nonlocal_url (test_app_lifecycle.RealApplicationLifecycleTests.test_reader_rejects_external_nonlocal_url) ... ok
+test_engine_runs_app_from_isolated_worktree_only (test_app_lifecycle.WorktreeAutoInspectTests.test_engine_runs_app_from_isolated_worktree_only) ... ok
+test_launch_failure_forces_fix_not_review (test_app_lifecycle.WorktreeAutoInspectTests.test_launch_failure_forces_fix_not_review) ... ok
+test_managed_failure_feedback_redacts_obvious_secrets (test_app_lifecycle.WorktreeAutoInspectTests.test_managed_failure_feedback_redacts_obvious_secrets) ... ok
+test_missing_managed_chromium_evidence_always_forces_fix (test_app_lifecycle.WorktreeAutoInspectTests.test_missing_managed_chromium_evidence_always_forces_fix) ... ok
+test_backup_consistent_while_database_is_being_written (test_backup.BackupTests.test_backup_consistent_while_database_is_being_written) ... ok
+test_backup_contains_everything_and_verifies (test_backup.BackupTests.test_backup_contains_everything_and_verifies) ... ok
+test_backups_do_not_recursively_include_backups (test_backup.BackupTests.test_backups_do_not_recursively_include_backups) ... ok
+test_corrupt_database_detected_not_trusted (test_backup.BackupTests.test_corrupt_database_detected_not_trusted) ... ok
+test_junction_in_reports_not_followed (test_backup.BackupTests.test_junction_in_reports_not_followed) ... ok
+test_label_cannot_escape_backup_directory (test_backup.BackupTests.test_label_cannot_escape_backup_directory) ... ok
+test_list_backups_and_no_automatic_deletion (test_backup.BackupTests.test_list_backups_and_no_automatic_deletion) ... ok
+test_malformed_manifest_never_raises (test_backup.BackupTests.test_malformed_manifest_never_raises) ... ok
+test_restore_never_brings_back_preapproved_tasks (test_backup.BackupTests.test_restore_never_brings_back_preapproved_tasks) ... ok
+test_restore_of_backup_without_database_refused (test_backup.BackupTests.test_restore_of_backup_without_database_refused) ... ok
+test_restore_refused_while_worker_active (test_backup.BackupTests.test_restore_refused_while_worker_active) ... ok
+test_restore_refused_with_running_task_row (test_backup.BackupTests.test_restore_refused_with_running_task_row) ... ok
+test_restore_rejects_corrupt_backup_before_touching_data (test_backup.BackupTests.test_restore_rejects_corrupt_backup_before_touching_data) ... ok
+test_restore_rejects_invalid_launch_policy (test_backup.BackupTests.test_restore_rejects_invalid_launch_policy) ... ok
+test_restore_requires_exact_confirmation_and_changes_nothing_otherwise (test_backup.BackupTests.test_restore_requires_exact_confirmation_and_changes_nothing_otherwise) ... ok
+test_restore_revalidates_tampered_but_resealed_registry (test_backup.BackupTests.test_restore_revalidates_tampered_but_resealed_registry) ... ok
+test_restore_roundtrip_keeps_safety_backup_and_trash (test_backup.BackupTests.test_restore_roundtrip_keeps_safety_backup_and_trash) ... ok
+test_symlinked_reports_not_followed (test_backup.BackupTests.test_symlinked_reports_not_followed) ... skipped 'symlinks not permitted'
+test_tampered_file_detected (test_backup.BackupTests.test_tampered_file_detected) ... ok
+test_database_from_newer_nexus_is_refused_untouched (test_backup.MigrationTests.test_database_from_newer_nexus_is_refused_untouched) ... ok
+test_new_db_gets_schema_version_and_legacy_db_migrates_with_backup (test_backup.MigrationTests.test_new_db_gets_schema_version_and_legacy_db_migrates_with_backup) ... ok
+test_ambiguous_delivery_prevent_duplicate (test_bridge.BridgeTests.test_ambiguous_delivery_prevent_duplicate) ... ok
+test_bad_repo (test_bridge.BridgeTests.test_bad_repo) ... ok
+test_interrupted_job_never_runs_again (test_bridge.BridgeTests.test_interrupted_job_never_runs_again) ... ok
+test_marker_required (test_bridge.BridgeTests.test_marker_required) ... ok
+test_owner_request (test_bridge.BridgeTests.test_owner_request) ... ok
+test_private_requirement (test_bridge.BridgeTests.test_private_requirement) ... ok
+test_prompt_too_long (test_bridge.BridgeTests.test_prompt_too_long) ... ok
+test_reply_is_not_command (test_bridge.BridgeTests.test_reply_is_not_command) ... ok
+test_resume_on_comment (test_bridge.BridgeTests.test_resume_on_comment) ... ok
+test_run_once (test_bridge.BridgeTests.test_run_once) ... ok
+test_second_poll_does_not_repeat (test_bridge.BridgeTests.test_second_poll_does_not_repeat) ... ok
+test_state_binding (test_bridge.BridgeTests.test_state_binding) ... ok
+test_strangers_rejected (test_bridge.BridgeTests.test_strangers_rejected) ... ok
+test_inspector_dispatches_exact_configured_checks (test_browser_inspection.BrowserConfigurationTests.test_inspector_dispatches_exact_configured_checks) ... ok
+test_invalid_click_shape_rejected (test_browser_inspection.BrowserConfigurationTests.test_invalid_click_shape_rejected) ... ok
+test_legacy_project_without_browser_checks_remains_valid (test_browser_inspection.BrowserConfigurationTests.test_legacy_project_without_browser_checks_remains_valid) ... ok
+test_screenshot_rejects_unsafe_configs_before_import (test_browser_inspection.BrowserConfigurationTests.test_screenshot_rejects_unsafe_configs_before_import) ... ok
+test_unknown_browser_check_rejected (test_browser_inspection.BrowserConfigurationTests.test_unknown_browser_check_rejected) ... ok
+test_valid_browser_checks_roundtrip (test_browser_inspection.BrowserConfigurationTests.test_valid_browser_checks_roundtrip) ... ok
+test_browser_checks_pass_then_still_require_owner (test_browser_inspection.BrowserVerdictTests.test_browser_checks_pass_then_still_require_owner) ... ok
+test_http_404_and_blank_pages_fail (test_browser_inspection.BrowserVerdictTests.test_http_404_and_blank_pages_fail) ... ok
+test_javascript_error_without_assertion_failure_requires_fix (test_browser_inspection.BrowserVerdictTests.test_javascript_error_without_assertion_failure_requires_fix) ... ok
+test_missing_action_returns_fix_with_feedback (test_browser_inspection.BrowserVerdictTests.test_missing_action_returns_fix_with_feedback) ... ok
+test_missing_or_truncated_asset_fails_before_any_window (test_desktop_extras.AssetIntegrityTests.test_missing_or_truncated_asset_fails_before_any_window) ... ok
+test_present_assets_verify (test_desktop_extras.AssetIntegrityTests.test_present_assets_verify) ... ok
+test_cli_writes_output_file_and_exit_code_reflects_readiness (test_desktop_extras.PrerequisiteTests.test_cli_writes_output_file_and_exit_code_reflects_readiness) ... ok
+test_output_requires_a_report_mode (test_desktop_extras.PrerequisiteTests.test_output_requires_a_report_mode) ... usage: NEXUS [-h] [--version] [--data-dir DATA_DIR] [--browser] [--backup]
+             [--label LABEL] [--list-backups] [--verify-backup FOLDER]
+             [--restore FOLDER] [--confirm PHRASE] [--integrity-check]
+             [--verify-prerequisites] [--output FILE] [--self-test]
+NEXUS: error: --output requires --self-test or --verify-prerequisites
+ok
+test_report_shape_and_no_secrets (test_desktop_extras.PrerequisiteTests.test_report_shape_and_no_secrets) ... ok
+test_hostile_or_corrupt_state_files_fall_back_to_defaults (test_desktop_state.WindowStateTests.test_hostile_or_corrupt_state_files_fall_back_to_defaults) ... ok
+test_valid_state_restored_and_offscreen_position_dropped (test_desktop_state.WindowStateTests.test_valid_state_restored_and_offscreen_position_dropped) ... ok
+test_complete_flag_true_for_normal_tree (test_evidence.AuditFixTests.test_complete_flag_true_for_normal_tree) ... ok
+test_empty_file_swap_is_not_called_a_rename (test_evidence.AuditFixTests.test_empty_file_swap_is_not_called_a_rename) ... ok
+test_excluded_dirs_say_changes_inside_are_not_inspected (test_evidence.AuditFixTests.test_excluded_dirs_say_changes_inside_are_not_inspected) ... ok
+test_more_redaction (test_evidence.AuditFixTests.test_more_redaction) ... ok
+test_oversize_file_edit_is_detected_by_edge_samples (test_evidence.AuditFixTests.test_oversize_file_edit_is_detected_by_edge_samples) ... ok
+test_truncation_marks_report_incomplete (test_evidence.AuditFixTests.test_truncation_marks_report_incomplete) ... ok
+test_collect_includes_git_summary_and_no_silent_exclusion (test_evidence.EvidenceTests.test_collect_includes_git_summary_and_no_silent_exclusion) ... ok
+test_file_count_limit_flags_truncation (test_evidence.EvidenceTests.test_file_count_limit_flags_truncation) ... ok
+test_identify_executable_reports_failure_honestly (test_evidence.EvidenceTests.test_identify_executable_reports_failure_honestly) ... ok
+test_oversize_file_hash_skipped_and_reported_not_silent (test_evidence.EvidenceTests.test_oversize_file_hash_skipped_and_reported_not_silent) ... ok
+test_preview_redacts_tokens_and_truncates (test_evidence.EvidenceTests.test_preview_redacts_tokens_and_truncates) ... ok
+test_secret_files_listed_but_never_previewed (test_evidence.EvidenceTests.test_secret_files_listed_but_never_previewed) ... ok
+test_state_vocabulary_never_conflates_skipped_with_passed (test_evidence.EvidenceTests.test_state_vocabulary_never_conflates_skipped_with_passed) ... ok
+test_symlink_never_followed_and_reported (test_evidence.EvidenceTests.test_symlink_never_followed_and_reported) ... skipped 'symlink creation not permitted on this host'
+test_untracked_binary_modified_deleted_renamed_all_reported (test_evidence.EvidenceTests.test_untracked_binary_modified_deleted_renamed_all_reported) ... ok
+test_windows_junction_never_followed_and_reported (test_evidence.EvidenceTests.test_windows_junction_never_followed_and_reported) ... ok
+test_git_file_rewrite_detected (test_evidence.GuardTests.test_git_file_rewrite_detected) ... ok
+test_new_claude_settings_detected (test_evidence.GuardTests.test_new_claude_settings_detected) ... ok
+test_scrubbed_env_removes_secret_like_variables_only (test_evidence.GuardTests.test_scrubbed_env_removes_secret_like_variables_only) ... ok
+test_unchanged_worktree_has_no_violations (test_evidence.GuardTests.test_unchanged_worktree_has_no_violations) ... ok
+test_git_calls_disable_fsmonitor (test_evidence.HardeningTests.test_git_calls_disable_fsmonitor) ... ok
+test_redact_covers_json_pem_jwt_urls_and_vendor_tokens (test_evidence.HardeningTests.test_redact_covers_json_pem_jwt_urls_and_vendor_tokens) ... ok
+test_accept_blockers_empty_when_verified (test_evidence_view.AuditViewTests.test_accept_blockers_empty_when_verified) ... ok
+test_blockers_for_unverified_or_incomplete_work (test_evidence_view.AuditViewTests.test_blockers_for_unverified_or_incomplete_work) ... ok
+test_captured_http_500_is_not_passed (test_evidence_view.AuditViewTests.test_captured_http_500_is_not_passed) ... ok
+test_engineer_run_shown_with_exit_code (test_evidence_view.EvidenceViewTests.test_engineer_run_shown_with_exit_code) ... ok
+test_file_changes_previews_and_exclusions_passed_through (test_evidence_view.EvidenceViewTests.test_file_changes_previews_and_exclusions_passed_through) ... ok
+test_legacy_snapshot_without_evidence_block_says_unavailable (test_evidence_view.EvidenceViewTests.test_legacy_snapshot_without_evidence_block_says_unavailable) ... ok
+test_pipeline_does_not_show_inspection_done_when_not_requested (test_evidence_view.EvidenceViewTests.test_pipeline_does_not_show_inspection_done_when_not_requested) ... ok
+test_tests_listed_with_exit_code_duration_and_redacted_output (test_evidence_view.EvidenceViewTests.test_tests_listed_with_exit_code_duration_and_redacted_output) ... ok
+test_captured_passes_only_without_findings_or_failed_assertions (test_evidence_view.StateLabelTests.test_captured_passes_only_without_findings_or_failed_assertions) ... ok
+test_every_stage_label_is_in_fixed_vocabulary (test_evidence_view.StateLabelTests.test_every_stage_label_is_in_fixed_vocabulary) ... ok
+test_missing_stage_is_not_configured_never_passed (test_evidence_view.StateLabelTests.test_missing_stage_is_not_configured_never_passed) ... ok
+test_not_run_states_never_render_as_passed (test_evidence_view.StateLabelTests.test_not_run_states_never_render_as_passed) ... ok
+test_claude_settings_fail_task (test_guard_flow.GuardFlow.test_claude_settings_fail_task) ... ok
+test_git_rewrite_fails_task (test_guard_flow.GuardFlow.test_git_rewrite_fails_task) ... ok
+test_defect_detected_and_sent_back_for_real_second_iteration (test_multi_round.MultiRoundTests.test_defect_detected_and_sent_back_for_real_second_iteration) ... ok
+test_failure_after_round_limit_is_not_accepted (test_multi_round.MultiRoundTests.test_failure_after_round_limit_is_not_accepted) ... ok
+test_blank_and_unbalanced_rejected (test_nexus_projects.CommandLineTests.test_blank_and_unbalanced_rejected) ... ok
+test_multiline_commands (test_nexus_projects.CommandLineTests.test_multiline_commands) ... ok
+test_parse_respects_quotes_and_windows_paths (test_nexus_projects.CommandLineTests.test_parse_respects_quotes_and_windows_paths) ... ok
+test_shell_operators_rejected_not_interpreted (test_nexus_projects.CommandLineTests.test_shell_operators_rejected_not_interpreted) ... ok
+test_field_error_carries_field_map (test_nexus_projects.FieldErrorTests.test_field_error_carries_field_map) ... ok
+test_empty_repo_without_commits_reported (test_nexus_projects.FolderTests.test_empty_repo_without_commits_reported) ... ok
+test_git_root_ok_and_subfolder_flagged (test_nexus_projects.FolderTests.test_git_root_ok_and_subfolder_flagged) ... ok
+test_missing_relative_and_drive_root (test_nexus_projects.FolderTests.test_missing_relative_and_drive_root) ... ok
+test_non_git_folder_reports_field_error (test_nexus_projects.FolderTests.test_non_git_folder_reports_field_error) ... ok
+test_spaces_and_symbols_become_safe_ids (test_nexus_projects.SlugTests.test_spaces_and_symbols_become_safe_ids) ... ok
+test_unique_suffix_when_taken (test_nexus_projects.SlugTests.test_unique_suffix_when_taken) ... ok
+test_unc_paths_rejected (test_nexus_projects.UncTests.test_unc_paths_rejected) ... ok
+test_api_not_readable_without_bearer (test_nexus_server.NexusTests.test_api_not_readable_without_bearer) ... ok
+test_approved_task_prevents_project_config_swap (test_nexus_server.NexusTests.test_approved_task_prevents_project_config_swap) ... ok
+test_crash_recovery_fails_interrupted_task_and_preserves_worktree (test_nexus_server.NexusTests.test_crash_recovery_fails_interrupted_task_and_preserves_worktree) ... ok
+test_cross_origin_get_and_post_are_denied (test_nexus_server.NexusTests.test_cross_origin_get_and_post_are_denied) ... ok
+test_cross_origin_preflight_is_always_denied (test_nexus_server.NexusTests.test_cross_origin_preflight_is_always_denied) ... ok
+test_endpoint_never_sends_fake_project_count (test_nexus_server.NexusTests.test_endpoint_never_sends_fake_project_count) ... ok
+test_graceful_shutdown_drains_active_worker_and_refuses_commands (test_nexus_server.NexusTests.test_graceful_shutdown_drains_active_worker_and_refuses_commands) ... {
+  "version": "0.8.0",
+  "windows": true,
+  "webview2": {
+    "found": true,
+    "version": "158.0.4370.61"
+  },
+  "git": {
+    "requested": "git",
+    "found": true,
+    "path": "C:\\Program Files\\Git\\ucrt64\\bin\\git.EXE",
+    "version": "git version 2.56.0.windows.4",
+    "exit_code": 0,
+    "error": null
+  },
+  "claude": {
+    "requested": "claude",
+    "found": true,
+    "path": "C:\\Users\\<user>\\.local\\bin\\claude.EXE",
+    "version": "2.1.346 (Claude Code)",
+    "exit_code": 0,
+    "error": null
+  },
+  "data_folder": "C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpeoh8wk1u",
+  "desktop_ready": true,
+  "automation_ready": true
+}
+NEXUS: approved worker is active; waiting for safe completion. No new missions will start.
+ok
+test_malformed_nested_config_is_cleanly_rejected (test_nexus_server.NexusTests.test_malformed_nested_config_is_cleanly_rejected) ... ok
+test_post_requires_owner_action_header_and_json (test_nexus_server.NexusTests.test_post_requires_owner_action_header_and_json) ... ok
+test_preflight_without_claude_does_not_execute (test_nexus_server.NexusTests.test_preflight_without_claude_does_not_execute) ... ok
+test_real_app_source_is_present_and_no_simulated_success (test_nexus_server.NexusTests.test_real_app_source_is_present_and_no_simulated_success) ... ok
+test_recovery_never_marks_other_locked_worker_failed (test_nexus_server.NexusTests.test_recovery_never_marks_other_locked_worker_failed) ... ok
+test_register_queue_approve_and_acceptance_boundaries (test_nexus_server.NexusTests.test_register_queue_approve_and_acceptance_boundaries) ... ok
+test_registration_rejects_unapproved_execution_features (test_nexus_server.NexusTests.test_registration_rejects_unapproved_execution_features) ... ok
+test_reject_waiting_task (test_nexus_server.NexusTests.test_reject_waiting_task) ... ok
+test_report_projection_rejects_source_diffs_and_secrets (test_nexus_server.NexusTests.test_report_projection_rejects_source_diffs_and_secrets) ... ok
+test_static_app_loads_with_strict_security_headers (test_nexus_server.NexusTests.test_static_app_loads_with_strict_security_headers) ... ok
+test_task_totals_come_from_sqlite (test_nexus_server.NexusTests.test_task_totals_come_from_sqlite) ... ok
+test_unsafe_paths_and_options_cannot_reach_filesystem (test_nexus_server.NexusTests.test_unsafe_paths_and_options_cannot_reach_filesystem) ... ok
+test_accept_refused_when_nothing_was_verified (test_nexus_server_v08.V08ServerTests.test_accept_refused_when_nothing_was_verified) ... ok
+test_concurrent_preference_writes_all_succeed (test_nexus_server_v08.V08ServerTests.test_concurrent_preference_writes_all_succeed) ... ok
+test_corrupt_registry_degrades_instead_of_dropping_connection (test_nexus_server_v08.V08ServerTests.test_corrupt_registry_degrades_instead_of_dropping_connection) ... ok
+test_diagnostics_authorized_only_and_never_leaks_account_identity (test_nexus_server_v08.V08ServerTests.test_diagnostics_authorized_only_and_never_leaks_account_identity) ... ok
+test_display_name_with_spaces_gets_safe_unique_id (test_nexus_server_v08.V08ServerTests.test_display_name_with_spaces_gets_safe_unique_id) ... ok
+test_evidence_endpoint_serves_saved_round_with_honest_states (test_nexus_server_v08.V08ServerTests.test_evidence_endpoint_serves_saved_round_with_honest_states) ... ok
+test_evidence_endpoint_without_round_says_unavailable (test_nexus_server_v08.V08ServerTests.test_evidence_endpoint_without_round_says_unavailable) ... ok
+test_field_level_errors_name_every_bad_field (test_nexus_server_v08.V08ServerTests.test_field_level_errors_name_every_bad_field) ... ok
+test_friendly_test_commands_become_argv_arrays (test_nexus_server_v08.V08ServerTests.test_friendly_test_commands_become_argv_arrays) ... ok
+test_non_ascii_token_is_rejected_cleanly (test_nexus_server_v08.V08ServerTests.test_non_ascii_token_is_rejected_cleanly) ... ok
+test_non_git_folder_rejected_with_path_field (test_nexus_server_v08.V08ServerTests.test_non_git_folder_rejected_with_path_field) ... ok
+test_pick_folder_unavailable_without_desktop_shell (test_nexus_server_v08.V08ServerTests.test_pick_folder_unavailable_without_desktop_shell) ... ok
+test_pick_folder_uses_desktop_hook_and_validates (test_nexus_server_v08.V08ServerTests.test_pick_folder_uses_desktop_hook_and_validates) ... ok
+test_preferences_persist_server_side_and_reject_junk (test_nexus_server_v08.V08ServerTests.test_preferences_persist_server_side_and_reject_junk) ... ok
+test_unexpected_server_error_is_a_clean_500 (test_nexus_server_v08.V08ServerTests.test_unexpected_server_error_is_a_clean_500) ... ok
+test_validate_folder_requires_authorization_and_intent (test_nexus_server_v08.V08ServerTests.test_validate_folder_requires_authorization_and_intent) ... ok
+test_version_has_single_source_and_reaches_ui_and_headers (test_nexus_server_v08.V08ServerTests.test_version_has_single_source_and_reaches_ui_and_headers) ... ok
+test_consent_does_not_enable_unsafe_browser_clicks (test_phase2_discovery.DiscoveryConfigTests.test_consent_does_not_enable_unsafe_browser_clicks) ... ok
+test_default_disabled_and_requires_authorized_launch (test_phase2_discovery.DiscoveryConfigTests.test_default_disabled_and_requires_authorized_launch) ... ok
+test_disabled_inspector_does_not_access_browser (test_phase2_discovery.DiscoveryConfigTests.test_disabled_inspector_does_not_access_browser) ... ok
+test_rejects_non_managed_browser_origin (test_phase2_discovery.DiscoveryConfigTests.test_rejects_non_managed_browser_origin) ... ok
+test_strict_route_normalization (test_phase2_discovery.DiscoveryConfigTests.test_strict_route_normalization) ... ok
+test_validation_rejects_malformed_or_overbroad (test_phase2_discovery.DiscoveryConfigTests.test_validation_rejects_malformed_or_overbroad) ... ok
+test_api_cannot_waive_route_failure (test_phase2_discovery.DiscoveryReviewerTests.test_api_cannot_waive_route_failure) ... ok
+test_broken_route_js_and_mobile_overflow_force_fix (test_phase2_discovery.DiscoveryReviewerTests.test_broken_route_js_and_mobile_overflow_force_fix) ... ok
+test_clean_route_discovery_requires_human_review (test_phase2_discovery.DiscoveryReviewerTests.test_clean_route_discovery_requires_human_review) ... ok
+test_missing_required_discovery_proof_forces_fix (test_phase2_discovery.DiscoveryReviewerTests.test_missing_required_discovery_proof_forces_fix) ... ok
+test_invalid_json_and_missing_keys (test_phase3_quality.APIHealthTests.test_invalid_json_and_missing_keys) ... ok
+test_quality_api_only_against_captured_phase2_routes (test_phase3_quality.APIHealthTests.test_quality_api_only_against_captured_phase2_routes) ... ok
+test_status_error_and_redirect_not_followed (test_phase3_quality.APIHealthTests.test_status_error_and_redirect_not_followed) ... C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 302: 'Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_valid_probe_does_not_return_sensitive_payload (test_phase3_quality.APIHealthTests.test_valid_probe_does_not_return_sensitive_payload) ... ok
+test_baseline_cannot_bypass_approved_route_or_viewport (test_phase3_quality.PolicyTests.test_baseline_cannot_bypass_approved_route_or_viewport) ... ok
+test_bounded_findings_priorities (test_phase3_quality.PolicyTests.test_bounded_findings_priorities) ... ok
+test_defaults_off (test_phase3_quality.PolicyTests.test_defaults_off) ... ok
+test_disabled_does_not_touch_network_or_browser (test_phase3_quality.PolicyTests.test_disabled_does_not_touch_network_or_browser) ... ok
+test_invalid_policies_rejected (test_phase3_quality.PolicyTests.test_invalid_policies_rejected) ... ok
+test_must_have_managed_approved_routes (test_phase3_quality.PolicyTests.test_must_have_managed_approved_routes) ... ok
+test_policy_round_trip_requires_approved_managed_discovery (test_phase3_quality.PolicyTests.test_policy_round_trip_requires_approved_managed_discovery) ... ok
+test_accessibility_or_api_finding_drives_real_feedback (test_phase3_quality.QualityReviewerTests.test_accessibility_or_api_finding_drives_real_feedback) ... ok
+test_api_reviewer_cannot_waive_quality_failure (test_phase3_quality.QualityReviewerTests.test_api_reviewer_cannot_waive_quality_failure) ... ok
+test_missing_phase3_inspection_fails_closed (test_phase3_quality.QualityReviewerTests.test_missing_phase3_inspection_fails_closed) ... ok
+test_quality_clean_requires_owner_review (test_phase3_quality.QualityReviewerTests.test_quality_clean_requires_owner_review) ... ok
+test_blank_page_requires_fix (test_review_export.BrowserEvidenceTests.test_blank_page_requires_fix) ... ok
+test_browser_errors_require_fix (test_review_export.BrowserEvidenceTests.test_browser_errors_require_fix) ... ok
+test_http_500_requires_fix (test_review_export.BrowserEvidenceTests.test_http_500_requires_fix) ... ok
+test_unavailable_capture_is_not_reported_as_success (test_review_export.BrowserEvidenceTests.test_unavailable_capture_is_not_reported_as_success) ... ok
+test_cli_rejects_invalid_session (test_review_export.ClaudeCommandContract.test_cli_rejects_invalid_session) ... ok
+test_cli_resume_uses_given_session (test_review_export.ClaudeCommandContract.test_cli_resume_uses_given_session) ... ok
+test_real_cli_command_shape_is_explicit_and_edit_only (test_review_export.ClaudeCommandContract.test_real_cli_command_shape_is_explicit_and_edit_only) ... ok
+test_default_zip_contains_no_source_or_screenshots (test_review_export.ExportTests.test_default_zip_contains_no_source_or_screenshots) ... ok
+test_incomplete_task_rejected (test_review_export.ExportTests.test_incomplete_task_rejected) ... ok
+test_refuse_duplicate_zip (test_review_export.ExportTests.test_refuse_duplicate_zip) ... ok
+test_source_and_screenshot_require_explicit_flags (test_review_export.ExportTests.test_source_and_screenshot_require_explicit_flags) ... ok
+test_approve_transition (test_supervisor.CoreTests.test_approve_transition) ... ok
+test_bounded_correction_rounds_and_final_manual_review (test_supervisor.CoreTests.test_bounded_correction_rounds_and_final_manual_review) ... ok
+test_cannot_accept_unresolved_failed_review (test_supervisor.CoreTests.test_cannot_accept_unresolved_failed_review) ... ok
+test_crash_recovery_marks_failure (test_supervisor.CoreTests.test_crash_recovery_marks_failure) ... ok
+test_dirty_main_checkout_remains_untouched (test_supervisor.CoreTests.test_dirty_main_checkout_remains_untouched) ... ok
+test_failed_engineer_stays_off_main (test_supervisor.CoreTests.test_failed_engineer_stays_off_main) ... ok
+test_failed_test_reviewer_requires_fix (test_supervisor.CoreTests.test_failed_test_reviewer_requires_fix) ... ok
+test_inspect_runs_only_explicit_commands (test_supervisor.CoreTests.test_inspect_runs_only_explicit_commands) ... ok
+test_invalid_project_name (test_supervisor.CoreTests.test_invalid_project_name) ... ok
+test_invalid_root (test_supervisor.CoreTests.test_invalid_root) ... ok
+test_local_reviewer_does_not_claim_untested_success (test_supervisor.CoreTests.test_local_reviewer_does_not_claim_untested_success) ... ok
+test_loopback_urls_only (test_supervisor.CoreTests.test_loopback_urls_only) ... ok
+test_paid_review_requires_explicit_optin (test_supervisor.CoreTests.test_paid_review_requires_explicit_optin) ... ok
+test_project_registry_roundtrip (test_supervisor.CoreTests.test_project_registry_roundtrip) ... ok
+test_reject_invalid_rounds (test_supervisor.CoreTests.test_reject_invalid_rounds) ... ok
+test_report_redaction_rejects_public_repository (test_supervisor.CoreTests.test_report_redaction_rejects_public_repository) ... ok
+test_review_excerpt_redacts_obvious_secrets (test_supervisor.CoreTests.test_review_excerpt_redacts_obvious_secrets) ... ok
+test_scan_skips_symlinks (test_supervisor.CoreTests.test_scan_skips_symlinks) ... skipped 'Symlink privilege missing'
+test_source_scan_ignores_secrets (test_supervisor.CoreTests.test_source_scan_ignores_secrets) ... ok
+test_task_requires_approval (test_supervisor.CoreTests.test_task_requires_approval) ... ok
+test_test_commands_must_be_argv (test_supervisor.CoreTests.test_test_commands_must_be_argv) ... ok
+test_untracked_files_in_independent_evidence (test_supervisor.CoreTests.test_untracked_files_in_independent_evidence) ... ok
+test_valid_owner_acceptance_is_only_a_state_change (test_supervisor.CoreTests.test_valid_owner_acceptance_is_only_a_state_change) ... ok
+test_worker_lock_is_exclusive (test_supervisor.CoreTests.test_worker_lock_is_exclusive) ... ok
+test_scan_does_not_enter_junctions (test_supervisor.JunctionScanTests.test_scan_does_not_enter_junctions) ... ok
+
+----------------------------------------------------------------------
+Ran 210 tests in 56.692s
+
+OK (skipped=3)

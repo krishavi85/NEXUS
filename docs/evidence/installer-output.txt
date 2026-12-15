@@ -1,0 +1,59 @@
+PASS precondition: no pre-existing NEXUS install 
+PASS WebView2 missing -> installer refuses (non-zero exit) 1
+PASS WebView2 missing -> nothing installed 
+PASS explicit /SKIPWEBVIEW2CHECK=1 override installs 0
+PASS override install cleaned up 
+PASS fresh install exit code 0 0
+PASS NEXUS.exe installed 
+PASS registered in Installed Apps: DisplayVersion 0.8.0 0.8.0
+PASS registered: DisplayName NEXUS 0.8.0
+PASS registered: InstallLocation 
+PASS Start Menu shortcut created 
+PASS optional desktop shortcut created when selected 
+PASS startup entry NOT created by default 
+PASS uninstaller present 
+PASS installer log written 
+PASS setup log (/LOG) written 
+PASS installed exe reports 0.8.0 NEXUS 0.8.0 (commit c3c5aaad88)
+PASS BUILD IS STAMPED WITH CURRENT GIT HEAD (no stale artifact) NEXUS 0.8.0 (commit c3c5aaad88) | HEAD c3c5aaad88
+PASS build was made from a clean tree 
+PASS console twin nexus-cli.exe prints version and exits NEXUS 0.8.0 (commit c3c5aaad88)
+PASS nexus-cli shows destructive-restore refusal reason {"error": "ConfirmationRequired", "message": "Restoring replaces the current data. Confirm by supply
+PASS installed exe self-test passes (authenticated loopback) {
+  "version": "0.8.0",
+  "expected_version": "0.8.0",
+  "authenticated_ok": true,
+  "unauthenticated_status": 403,
+  "j
+PASS uninstall removes app files 
+PASS uninstall removes Installed Apps entry 
+PASS uninstall removes Start Menu + Desktop shortcuts 
+PASS test installer 0.7.9 installs (0, '0.7.9')
+PASS upgrade exit code 0 0
+PASS upgrade: DisplayVersion now 0.8.0 0.8.0
+PASS upgrade: previous-version staging folder cleaned up 
+PASS pre-upgrade backup created by installer ['20261213-010659-pre-upgrade-from-0.7.9']
+PASS pre-upgrade backup verifies {"ok": true, "problems": []}
+PASS backup holds the 3 seeded tasks {'integrity': 'ok', 'user_version': 1, 'tasks': 3, 'events': 3}
+PASS upgrade left DB/registry/reports byte-identical []
+PASS worktrees untouched by upgrade 
+PASS installer.log records upgrade 
+PASS downgrade refused (non-zero exit) 1
+PASS downgrade left 0.8.0 installed 
+PASS installer refuses while NEXUS is running 1
+PASS running NEXUS unaffected 
+PASS failed upgrade detected and logged 0
+PASS rollback: previous 0.8.0 files restored byte-identical 
+PASS rollback: Installed Apps still reports 0.8.0 0.8.0
+PASS rollback: restored app still runs 
+PASS rollback: staging folder gone 
+PASS rollback: user data unchanged []
+PASS uninstall: app removed 
+PASS uninstall: DB, registry, reports, worktrees all kept 
+PASS reinstall exit code 0 
+PASS startup task writes HKCU Run entry when selected "C:\Users\<user>\AppData\Local\Temp\nexus-inst-s6u5o9hq\app\NEXUS.exe"
+PASS reinstall sees earlier backups + new pre-install backup 6
+PASS preserved database passes integrity check with history {'integrity': 'ok', 'user_version': 1, 'tasks': 3, 'events': 3}
+PASS final uninstall removes Run entry 
+PASS REAL user data directory untouched (hash-identical) 279 files compared
+53 checks, 0 failed

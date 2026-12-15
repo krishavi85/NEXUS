@@ -1,0 +1,9 @@
+PASS native folder dialog opened by Browse… (10682902, 'Select Folder', '#32770')
+PASS cancel leaves path empty 
+PASS dialog closed after cancel 
+PASS dialog opened again (10748438, 'Select Folder', '#32770')
+PASS dialog exposes folder box (id 1152) and OK (id 1) (4721238, 0, 6818208)
+PASS selected folder populated the form C:\Users\<user>\AppData\Local\Temp\nexus-dlg-q9x0tkb5\Dialog Repo
+PASS selection validated as Git repository root 
+PASS project name suggested from folder Dialog Repo
+8 checks, 0 failed

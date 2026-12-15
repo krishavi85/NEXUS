@@ -1,0 +1,140 @@
+{
+  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-bkg3vqwp",
+  "results": [
+    {
+      "check": "real Claude Code CLI present",
+      "ok": true,
+      "detail": "2.1.346 (Claude Code)"
+    },
+    {
+      "check": "project registered through the UI with the independent acceptance test configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "mission queued but NOT started before owner approval",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "approved but still not executed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "real Claude run reached AWAITING REVIEW (not auto-completed)",
+      "ok": true,
+      "detail": "AWAITING REVIEW after 15s, running seen=True"
+    },
+    {
+      "check": "file exists in the isolated worktree",
+      "ok": true,
+      "detail": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-bkg3vqwp\\data\\worktrees\\Native-Acceptance-1\\acceptance-test.txt"
+    },
+    {
+      "check": "file content is exactly NEXUS_NATIVE_ACCEPTANCE_OK (optional trailing newline only)",
+      "ok": true,
+      "detail": "b'NEXUS_NATIVE_ACCEPTANCE_OK'"
+    },
+    {
+      "check": "evidence lists acceptance-test.txt as ADDED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "evidence SHA-256 equals independently computed SHA-256",
+      "ok": true,
+      "detail": "dc9a9149d293d09e2a6cf92917b53e01204d526c1c9f928c3a78e4251ec0b0fb"
+    },
+    {
+      "check": "evidence file size equals independently measured size",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "check": "ONLY the requested file was created (no other added/modified/deleted/renamed)",
+      "ok": true,
+      "detail": "{\"added\": 1, \"modified\": 0, \"deleted\": 0, \"renamed\": 0}"
+    },
+    {
+      "check": "existing files unchanged in worktree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "Claude executable identity recorded",
+      "ok": true,
+      "detail": "C:\\Users\\<user>\\.local\\bin\\claude.EXE"
+    },
+    {
+      "check": "Claude version recorded and matches the CLI",
+      "ok": true,
+      "detail": "2.1.346 (Claude Code)"
+    },
+    {
+      "check": "Claude exit code recorded as 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "Claude execution duration recorded",
+      "ok": true,
+      "detail": "6.725"
+    },
+    {
+      "check": "independent acceptance test executed and passed",
+      "ok": true,
+      "detail": "OK: acceptance-test.txt content verified independently"
+    },
+    {
+      "check": "original registered repository untouched (no file, same HEAD, clean)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no commit made in the worktree branch beyond base",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "UI evidence shows the new file, its SHA-256 and size",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "UI shows Claude identity/version/exit code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "UI shows independent test PASSED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "UI marks browser/API inspection NOT REQUESTED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "mission NOT complete before owner acceptance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "owner acceptance recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "acceptance merged/pushed nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "task history records approval, run and acceptance",
+      "ok": true,
+      "detail": "['isolated: Prepared local branch claude-bridge/task-1', 'round: {\\n  \"round\": 1,\\n  \"review\": {\\n    \"verdict\": \"REVIEW\",\\n    \"reason\": \"Configured tests passed; owner must still accept\",\\n    \"instruction\": \"\",\\n    \"reviewer\": \"deterministic\"\\n  },\\n  \"report_path\": \"C:\\\\\\\\Users\\\\\\\\<user>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\nexus-native-acc-bkg3vqwp\\\\\\\\data\\\\\\\\reports\\\\\\\\1\\\\\\\\round-1.json\"\\n}', 'sta"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+PASS installer: fresh install for acceptance 0
+PASS Claude Code available 2.1.346 (Claude Code)
+PASS installed NEXUS window up with version 0.8.0 
+PASS registered project with spaces in name 
+PASS A: real Claude run reached a terminal state AWAITING REVIEW after 18s
+PASS A: UI showed RUNNING while Claude worked 
+PASS A: worktree isolated (original checkout untouched) 
+PASS A: untracked NOTES.md reported in evidence 
+PASS A: modified calc.py reported 
+PASS A: SHA-256 present 
+PASS A: real Claude executable + version recorded 
+PASS A: Claude exit code 0 recorded 
+PASS A: independent tests ran and PASSED 
+PASS A: real unittest output captured 
+PASS A: browser/API inspection NOT REQUESTED (not claimed passed) 
+PASS A: engineer_run persisted with real exit code/duration {'exit_code': 0, 'duration_seconds': 10.731}
+PASS A: Claude's fix exists only in isolated worktree C:\Users\<user>\AppData\Local\Temp\nexus-claude-acc-1jnu_7z6\data\worktrees\Calc-App-1
+PASS A: no commit/push made by Claude 
+PASS A: owner acceptance recorded via UI 
+PASS A: acceptance did not merge/push 
+PASS A: app exited and left no NEXUS process 
+PASS restart: task history persisted ACCEPTED
+PASS restart: project registry persisted 
+PASS restart: evidence report still viewable 
+PASS B: real Claude run reached a terminal state AWAITING REVIEW after 21s
+PASS B: UI showed RUNNING while Claude worked 
+PASS B: failed independent test detected (FAILED shown) 
+PASS B: deliberate failure output captured 
+PASS B: not offered for acceptance as a pass 
+PASS B: correction round happened (2 real Claude rounds) ['round-1.json', 'round-2.json']
+PASS B: round 2 engineer run recorded 
+PASS backup via installed exe verified {'backup': 'C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-claude-acc-1jnu_7z6\\data\\backups\\20261213-010358-acceptance', 'verified': True, 'problems': []}
+PASS restore refused without exact confirmation {"error": "ConfirmationRequired", "message": "Restoring replaces the current data. Confirm by supplying exactly: RESTORE
+PASS restore with exact confirmation succeeds {"restored_from": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-claude-acc-1jnu_7z6\\data\\backups\\20261213-010358-acceptance", "safety_backup": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-claude
+PASS restore recovered all tasks after deliberate deletion (2, 2)
+35 checks, 0 failed

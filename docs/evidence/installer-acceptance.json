@@ -1,0 +1,270 @@
+{
+  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-inst-s6u5o9hq",
+  "results": [
+    {
+      "check": "precondition: no pre-existing NEXUS install",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "WebView2 missing -> installer refuses (non-zero exit)",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "WebView2 missing -> nothing installed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "explicit /SKIPWEBVIEW2CHECK=1 override installs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "override install cleaned up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fresh install exit code 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "NEXUS.exe installed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "registered in Installed Apps: DisplayVersion 0.8.0",
+      "ok": true,
+      "detail": "0.8.0"
+    },
+    {
+      "check": "registered: DisplayName",
+      "ok": true,
+      "detail": "NEXUS 0.8.0"
+    },
+    {
+      "check": "registered: InstallLocation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "Start Menu shortcut created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "optional desktop shortcut created when selected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "startup entry NOT created by default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "uninstaller present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "installer log written",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "setup log (/LOG) written",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "installed exe reports 0.8.0",
+      "ok": true,
+      "detail": "NEXUS 0.8.0 (commit c3c5aaad88)"
+    },
+    {
+      "check": "BUILD IS STAMPED WITH CURRENT GIT HEAD (no stale artifact)",
+      "ok": true,
+      "detail": "NEXUS 0.8.0 (commit c3c5aaad88) | HEAD c3c5aaad88"
+    },
+    {
+      "check": "build was made from a clean tree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "console twin nexus-cli.exe prints version and exits",
+      "ok": true,
+      "detail": "NEXUS 0.8.0 (commit c3c5aaad88)"
+    },
+    {
+      "check": "nexus-cli shows destructive-restore refusal reason",
+      "ok": true,
+      "detail": "{\"error\": \"ConfirmationRequired\", \"message\": \"Restoring replaces the current data. Confirm by supply"
+    },
+    {
+      "check": "installed exe self-test passes (authenticated loopback)",
+      "ok": true,
+      "detail": "{\n  \"version\": \"0.8.0\",\n  \"expected_version\": \"0.8.0\",\n  \"authenticated_ok\": true,\n  \"unauthenticated_status\": 403,\n  \"j"
+    },
+    {
+      "check": "uninstall removes app files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "uninstall removes Installed Apps entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "uninstall removes Start Menu + Desktop shortcuts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "test installer 0.7.9 installs",
+      "ok": true,
+      "detail": "(0, '0.7.9')"
+    },
+    {
+      "check": "upgrade exit code 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "upgrade: DisplayVersion now 0.8.0",
+      "ok": true,
+      "detail": "0.8.0"
+    },
+    {
+      "check": "upgrade: previous-version staging folder cleaned up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "pre-upgrade backup created by installer",
+      "ok": true,
+      "detail": "['20261213-010659-pre-upgrade-from-0.7.9']"
+    },
+    {
+      "check": "pre-upgrade backup verifies",
+      "ok": true,
+      "detail": "{\"ok\": true, \"problems\": []}"
+    },
+    {
+      "check": "backup holds the 3 seeded tasks",
+      "ok": true,
+      "detail": "{'integrity': 'ok', 'user_version': 1, 'tasks': 3, 'events': 3}"
+    },
+    {
+      "check": "upgrade left DB/registry/reports byte-identical",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "worktrees untouched by upgrade",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "installer.log records upgrade",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "downgrade refused (non-zero exit)",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "downgrade left 0.8.0 installed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "installer refuses while NEXUS is running",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "running NEXUS unaffected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "failed upgrade detected and logged",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "rollback: previous 0.8.0 files restored byte-identical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rollback: Installed Apps still reports 0.8.0",
+      "ok": true,
+      "detail": "0.8.0"
+    },
+    {
+      "check": "rollback: restored app still runs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rollback: staging folder gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rollback: user data unchanged",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "uninstall: app removed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "uninstall: DB, registry, reports, worktrees all kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "reinstall exit code 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "startup task writes HKCU Run entry when selected",
+      "ok": true,
+      "detail": "\"C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-inst-s6u5o9hq\\app\\NEXUS.exe\""
+    },
+    {
+      "check": "reinstall sees earlier backups + new pre-install backup",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "check": "preserved database passes integrity check with history",
+      "ok": true,
+      "detail": "{'integrity': 'ok', 'user_version': 1, 'tasks': 3, 'events': 3}"
+    },
+    {
+      "check": "final uninstall removes Run entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "REAL user data directory untouched (hash-identical)",
+      "ok": true,
+      "detail": "279 files compared"
+    }
+  ]
+}

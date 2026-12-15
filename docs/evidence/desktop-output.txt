@@ -1,0 +1,21 @@
+PASS desktop window reachable via WebView2 CDP 
+PASS NEXUS UI authenticated inside embedded WebView2 http://127.0.0.1:52449/
+PASS window title NEXUS — AI Development Command Center
+PASS loopback origin http://127.0.0.1:52449/
+PASS version shown in window 
+PASS running in Edge WebView2 (Edg/) me/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+PASS navigation blocked: http://example.invalid/ http://127.0.0.1:52449/
+PASS navigation blocked: http://127.0.0.1:9/ http://127.0.0.1:52449/
+PASS navigation blocked: https://example.com/ http://127.0.0.1:52449/
+PASS window.open blocked 
+PASS no Python functions exposed to page (js_api empty) {'apiKeys': [], 'postMessage': True}
+PASS second instance refused (exit 3) 3
+PASS top-level window titled NEXUS found 
+PASS process exits after window close exit 0
+PASS window state persisted {'x': 120, 'y': 90, 'width': 1100, 'height': 720, 'maximized': False}
+PASS no orphan process left 
+PASS no orphaned child processes (msedgewebview2 etc.) []
+PASS log contains no session token 
+PASS navigation guard logged 
+PASS clean-stop logged 
+21 checks, 0 failed

@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "check": "native folder dialog opened by Browse\u2026",
+      "ok": true,
+      "detail": "(10682902, 'Select Folder', '#32770')"
+    },
+    {
+      "check": "cancel leaves path empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "dialog closed after cancel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "dialog opened again",
+      "ok": true,
+      "detail": "(10748438, 'Select Folder', '#32770')"
+    },
+    {
+      "check": "dialog exposes folder box (id 1152) and OK (id 1)",
+      "ok": true,
+      "detail": "(4721238, 0, 6818208)"
+    },
+    {
+      "check": "selected folder populated the form",
+      "ok": true,
+      "detail": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-dlg-q9x0tkb5\\Dialog Repo"
+    },
+    {
+      "check": "selection validated as Git repository root",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "project name suggested from folder",
+      "ok": true,
+      "detail": "Dialog Repo"
+    }
+  ]
+}

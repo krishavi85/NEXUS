@@ -1,0 +1,215 @@
+{
+  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-insp-acc-k5k_gdnr",
+  "results": [
+    {
+      "check": "installer: fresh install",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "empty state nav: command opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state nav: agents opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state nav: inspection opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state nav: projects opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state nav: security opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state nav: settings opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state: header refresh works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state: viewport buttons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state: settings controls + diagnostics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state: new-project form opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "empty state: editor closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "registration refused without explicit consent (backend-enforced)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "registered with launcher + discovery + quality",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T1: real Claude run finished",
+      "ok": true,
+      "detail": "AWAITING REVIEW 28s"
+    },
+    {
+      "check": "T1: application launched from isolated worktree",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "check": "T1: REAL browser capture happened",
+      "ok": true,
+      "detail": "captured"
+    },
+    {
+      "check": "T1: route discovery ran in real Chromium",
+      "ok": true,
+      "detail": "('captured', ['/', '/about'])"
+    },
+    {
+      "check": "T1: API probe executed against live app",
+      "ok": true,
+      "detail": "[{'path': '/api/health', 'status': 200, 'expected_status': 200, 'state': 'passed'}]"
+    },
+    {
+      "check": "T1: screenshot file exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T1: evidence shows inspection stages with real states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T1: tests passed in evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T1: modified server.py listed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T1: owner acceptance via UI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T2: real Claude run finished",
+      "ok": true,
+      "detail": "AWAITING REVIEW 20s"
+    },
+    {
+      "check": "T2: API contract break detected by independent probe",
+      "ok": true,
+      "detail": "[{'path': '/api/health', 'status': 200, 'expected_status': 200, 'state': 'schema-mismatch', 'missing_keys': ['status']}]"
+    },
+    {
+      "check": "T2: reviewer does NOT say REVIEW/pass",
+      "ok": true,
+      "detail": "FIX"
+    },
+    {
+      "check": "T2: UI shows FAILED for inspection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "T2: acceptance disabled for failing inspection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data nav: command opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data nav: agents opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data nav: inspection opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data nav: projects opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data nav: security opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data nav: settings opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data: header refresh works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data: viewport buttons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data: settings controls + diagnostics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data: new-project form opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "with data: editor closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no JavaScript page errors across the whole sweep",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "original repo untouched by both tasks",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

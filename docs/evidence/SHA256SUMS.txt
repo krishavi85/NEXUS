@@ -1,0 +1,6 @@
+67ddbdc28e36c7cc660f9a28996c36bcf996fc391bd54ca3cf2922e762c331bd  NEXUS-Setup-v0.8.0-x64.exe
+8e2d46823a255b17a9f535b08e35193e1aeb972524765c194bb1de1a82676bb6  NEXUS-v0.8.0-x64-portable.zip
+build commit: c3c5aaad88d49dc1fe585900b6ba05944311a3ca (dirty tree: False)
+749eefdeb7f88ed143440a70b6e583318c0e3e799d91bbe81afb92f78b9cf805  NEXUS.exe (inside NEXUS-v0.8.0-x64-portable.zip / installed {app})
+0ad8205424cf48e4588d46f33e3fc6b29a2b221a9a5a23e553aad80699aaf8e5  supervisor-app-acceptance.json
+c6fef6827ab5b7fec1546e58bf43e05011a353eeb0cd4d7e2c8e360b7f2e3e1e  supervised-acceptance.json

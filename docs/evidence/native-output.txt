@@ -1,0 +1,28 @@
+PASS real Claude Code CLI present 2.1.346 (Claude Code)
+PASS project registered through the UI with the independent acceptance test configured 
+PASS mission queued but NOT started before owner approval 
+PASS approved but still not executed 
+PASS real Claude run reached AWAITING REVIEW (not auto-completed) AWAITING REVIEW after 15s, running seen=True
+PASS file exists in the isolated worktree C:\Users\<user>\AppData\Local\Temp\nexus-native-acc-bkg3vqwp\data\worktrees\Native-Acceptance-1\acceptance-test.txt
+PASS file content is exactly NEXUS_NATIVE_ACCEPTANCE_OK (optional trailing newline only) b'NEXUS_NATIVE_ACCEPTANCE_OK'
+PASS evidence lists acceptance-test.txt as ADDED 
+PASS evidence SHA-256 equals independently computed SHA-256 dc9a9149d293d09e2a6cf92917b53e01204d526c1c9f928c3a78e4251ec0b0fb
+PASS evidence file size equals independently measured size 26
+PASS ONLY the requested file was created (no other added/modified/deleted/renamed) {"added": 1, "modified": 0, "deleted": 0, "renamed": 0}
+PASS existing files unchanged in worktree 
+PASS Claude executable identity recorded C:\Users\<user>\.local\bin\claude.EXE
+PASS Claude version recorded and matches the CLI 2.1.346 (Claude Code)
+PASS Claude exit code recorded as 0 0
+PASS Claude execution duration recorded 6.725
+PASS independent acceptance test executed and passed OK: acceptance-test.txt content verified independently
+PASS original registered repository untouched (no file, same HEAD, clean) 
+PASS no commit made in the worktree branch beyond base 
+PASS UI evidence shows the new file, its SHA-256 and size 
+PASS UI shows Claude identity/version/exit code 
+PASS UI shows independent test PASSED 
+PASS UI marks browser/API inspection NOT REQUESTED 
+PASS mission NOT complete before owner acceptance 
+PASS owner acceptance recorded 
+PASS acceptance merged/pushed nothing 
+PASS task history records approval, run and acceptance ['isolated: Prepared local branch claude-bridge/task-1', 'round: {\n  "round": 1,\n  "review": {\n    "verdict": "REVIEW",\n    "reason": "Configured tests passed; owner must still accept",\n    "instruction": "",\n    "
+27 checks, 0 failed

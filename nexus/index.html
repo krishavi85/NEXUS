@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NEXUS — AI Development Command Center</title>
+  <link rel="stylesheet" href="/nexus.css">
+  <link rel="stylesheet" href="/nexus-v08.css">
+  <link rel="stylesheet" href="/supervisor.css">
+  <script defer src="/nexus.js"></script>
+  <script defer src="/supervisor.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="app-shell" id="nexus">
+  <aside class="sidebar" aria-label="Command center">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">◈</div><div>
+      <div class="brand-title">NEXUS<span class="brand-dot">.</span></div>
+      <div class="brand-caption">AI SYSTEMS / V{{VERSION}}</div>
+    </div></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button type="button" class="nav-item active" data-page="command"><span class="nav-icon" aria-hidden="true">◈</span><span>Command</span></button>
+      <button type="button" class="nav-item" data-page="agents"><span class="nav-icon" aria-hidden="true">◎</span><span>AI Agents</span></button>
+      <button type="button" class="nav-item" data-page="supervisor"><span class="nav-icon" aria-hidden="true">⬡</span><span>Supervisor</span></button>
+      <button type="button" class="nav-item" data-page="inspection"><span class="nav-icon" aria-hidden="true">▣</span><span>Inspection</span></button>
+      <button type="button" class="nav-item" data-page="projects"><span class="nav-icon" aria-hidden="true">▱</span><span>Projects</span></button>
+      <div class="side-label side-label-sub">CONTROL</div>
+      <button type="button" class="nav-item" data-page="security"><span class="nav-icon" aria-hidden="true">◇</span><span>Security</span></button>
+      <button type="button" class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="local-chip"><span class="pulse-dot"></span><span>LOCAL ONLY</span></div>
+      <div class="micro">Claude Code ⇄ Supervisor</div>
+      <div class="small muted">No direct ChatGPT connection</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumbs"><span class="breadcrumb-root">CONTROL SYSTEM</span><span class="sep">/</span><strong id="pageHeading">COMMAND CENTER</strong></div>
+      <div class="topbar-right">
+        <label class="project-picker-label" for="projectSelector">PROJECT</label>
+        <select id="projectSelector" aria-label="Selected project"><option value="">No registered projects</option></select>
+        <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh live local status" title="Refresh">↻</button>
+        <span id="connectionIndicator" class="connection-chip">CONNECTING</span>
+      </div>
+    </header>
+
+    <div id="alert" class="alert" role="status" aria-live="polite" hidden></div>
+
+    <section class="screen active" id="page-command" aria-labelledby="command-title">
+      <div class="section-head">
+        <div><div class="overline">SYSTEM OVERVIEW / PHASE 03</div><h1 id="command-title">Development Command Center</h1><p class="section-sub">Claude Code engineering, independent evidence, and owner-controlled decisions.</p></div>
+        <div class="glass-status"><span class="pulse-dot"></span><span id="executionStatus">MONITORING</span></div>
+      </div>
+
+      <div class="metric-strip">
+        <article class="metric-box"><div class="overline">REGISTERED PROJECTS</div><div class="metric-value" id="metricProjects">—</div><div class="metric-detail">Trusted local workspaces</div></article>
+        <article class="metric-box"><div class="overline">SUPERVISOR TASKS</div><div class="metric-value" id="metricTasks">—</div><div class="metric-detail">Recorded in local SQLite</div></article>
+        <article class="metric-box"><div class="overline">AWAITING OWNER</div><div class="metric-value amber" id="metricReview">—</div><div class="metric-detail">Approval or acceptance</div></article>
+        <article class="metric-box"><div class="overline">LATEST CHECKS</div><div class="metric-value cyan" id="metricTests">—</div><div class="metric-detail" id="metricTestsLabel">No task evidence selected</div></article>
+      </div>
+
+      <div class="command-grid">
+        <article class="panel neural-card">
+          <div class="panel-heading"><div><span class="overline">DUAL INTELLIGENCE ARCHITECTURE</span><h2>Neural operations link</h2></div><span class="tag">SUPERVISED LOOP</span></div>
+          <svg class="neural-diagram" viewBox="0 0 700 268" role="img" aria-label="A structured connection from ChatGPT as an optional supervisor concept to the independent inspection core and Claude Code as development engineer. The present reviewer is deterministic.">
+            <defs>
+              <pattern id="neuralGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#234059" stroke-width=".5"/></pattern>
+              <radialGradient id="leftGlow"><stop stop-color="#16d7e8" stop-opacity=".23"/><stop offset="1" stop-color="#16d7e8" stop-opacity="0"/></radialGradient>
+              <radialGradient id="rightGlow"><stop stop-color="#aa91ff" stop-opacity=".23"/><stop offset="1" stop-color="#aa91ff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="beam"><stop stop-color="#34d2de"/><stop offset=".5" stop-color="#6e8dc8"/><stop offset="1" stop-color="#ac91ff"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="700" height="268" fill="url(#neuralGrid)" opacity=".8"/>
+            <circle cx="127" cy="110" r="100" fill="url(#leftGlow)"/><circle cx="573" cy="110" r="100" fill="url(#rightGlow)"/>
+            <g class="neural-ring" fill="none" stroke="#36d7e9"><circle cx="127" cy="110" r="65" stroke-dasharray="4 10" opacity=".8"/><circle cx="127" cy="110" r="51" opacity=".75"/><circle cx="127" cy="110" r="36" opacity=".35"/><path d="M127 72L160 129H94Z M127 147L94 90H160Z" stroke-width="1.5"/></g>
+            <g class="neural-ring ring-reverse" fill="none" stroke="#b49bff"><circle cx="573" cy="110" r="65" stroke-dasharray="4 10" opacity=".8"/><circle cx="573" cy="110" r="51" opacity=".75"/><circle cx="573" cy="110" r="36" opacity=".35"/><path d="M573 76V144M539 110H607M549 86L597 134M597 86L549 134" stroke-width="2"/></g>
+            <path d="M192 110H292 M408 110H508" stroke="url(#beam)" stroke-width="1.8" stroke-dasharray="6 5" class="link-beam"/><path d="M192 95H247L280 61H313 M387 159H432L463 125H508" stroke="#526f9c" fill="none"/>
+            <path d="M350 49L405 79V140L350 171L295 140V79Z" fill="#112539" stroke="#58dbea" stroke-width="1.5"/>
+            <path d="M350 68L385 87V130L350 150L315 130V87Z" fill="none" stroke="#58dbea" stroke-opacity=".4"/>
+            <text x="350" y="121" text-anchor="middle" font-size="42" fill="#70e8f1">◈</text>
+            <g text-anchor="middle" font-family="Inter,Segoe UI,sans-serif">
+              <text x="127" y="208" fill="#74ecf2" font-size="19" font-weight="700">ChatGPT</text>
+              <text x="127" y="228" fill="#9ab0cb" font-size="11" letter-spacing="2">SUPERVISOR VISION</text>
+              <text x="350" y="208" fill="#e1eafa" font-size="15" font-weight="600">INSPECTION CORE</text>
+              <text x="350" y="228" fill="#9ab0cb" font-size="11" letter-spacing="1">DETERMINISTIC TODAY</text>
+              <text x="573" y="208" fill="#c4adff" font-size="19" font-weight="700">Claude Code</text>
+              <text x="573" y="228" fill="#9ab0cb" font-size="11" letter-spacing="2">DEVELOPMENT ENGINEER</text>
+            </g>
+          </svg>
+          <div class="neural-foot"><div><span class="tiny-led"></span> LOCAL ENGINE</div><div id="neuralStateText">Waiting for an approved task</div></div>
+        </article>
+        <article class="panel live-status-card">
+          <div class="panel-heading"><div><span class="overline">ACTIVE MISSION</span><h2>Execution pipeline</h2></div><span id="pipelineBadge" class="tag">IDLE</span></div>
+          <div class="pipeline" id="pipelineSteps">
+            <div class="pipeline-step"><i></i>01 / Owner authorization</div>
+            <div class="pipeline-step"><i></i>02 / Claude Code engineering</div>
+            <div class="pipeline-step"><i></i>03 / Browser & API inspection</div>
+            <div class="pipeline-step"><i></i>04 / Review and correction</div>
+            <div class="pipeline-step"><i></i>05 / Owner acceptance</div>
+          </div>
+          <div class="mission-progress"><div class="mission-progress-head"><span>RECORDED TASK ROUND</span><span id="progressLabel">—</span></div><div class="track"><div class="track-fill" id="progressFill"></div></div></div>
+          <div class="runtime-note" id="runtimeNote">No background work starts unless you approve and explicitly run a task.</div>
+        </article>
+      </div>
+
+      <div class="command-grid lower-grid">
+        <article class="panel mission-card">
+          <div class="panel-heading"><div><span class="overline">OWNER MISSION CONTROL</span><h2>Issue a development objective</h2></div><span class="tag">APPROVAL REQUIRED</span></div>
+          <form id="missionForm">
+            <label for="missionObjective" class="field-label">Development objective for Claude Code</label>
+            <textarea id="missionObjective" maxlength="16000" rows="4" placeholder="Describe a precise application change, expected behavior and safety constraints…" required></textarea>
+            <div class="form-actions"><button type="submit" class="button primary" id="queueButton">＋ Queue mission</button><span class="small muted">Queueing never starts Claude Code.</span></div>
+          </form>
+          <div class="divider"></div>
+          <div class="row spread"><h3>Selected task</h3><span id="selectedTaskState" class="tag">NONE SELECTED</span></div>
+          <div id="selectedTaskSummary" class="task-summary">Select a recorded task from the activity timeline.</div>
+          <div class="task-actions">
+            <label class="round-picker" for="roundLimit">MAX ROUNDS <select id="roundLimit"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <button class="button primary" id="approveTaskButton" type="button" disabled>✓ Approve</button>
+            <button class="button" id="rejectTaskButton" type="button" disabled>✕ Reject</button>
+            <button class="button primary" id="runTaskButton" type="button" disabled>▶ Run approved</button>
+            <button class="button" id="retryVerifyButton" type="button" disabled title="Test the existing changes again without calling Claude Code">↻ Retry verification</button>
+            <button class="button accept" id="acceptTaskButton" type="button" disabled>✓ Accept review</button>
+          </div>
+        </article>
+        <article class="panel activity-card">
+          <div class="panel-heading"><div><span class="overline">ACTIVITY / REAL DATABASE</span><h2>Mission timeline</h2></div><span class="tag" id="timelineCount">0 TASKS</span></div>
+          <div class="activity-list" id="activityList"><div class="empty">Connecting to local supervisor state…</div></div>
+          <div class="divider"></div>
+          <div class="overline">LATEST EVENT</div>
+          <div id="latestEvent" class="terminal-output">SYSTEM / No task activity loaded.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="page-agents" aria-labelledby="agentsTitle">
+      <div class="section-head"><div><div class="overline">AI OPERATIONS</div><h1 id="agentsTitle">Intelligence architecture</h1><p class="section-sub">The two intelligence roles are intentionally distinguished from the actual local deterministic reviewer.</p></div></div>
+      <div class="agent-grid">
+        <article class="panel agent-card chatgpt-agent"><div class="overline cyan">01 / SUPERVISOR CONCEPT</div><div class="agent-orb">◈</div><h2>ChatGPT</h2><p class="muted">Interactive supervision through this chat and your connected GitHub integration. Continuous direct ChatGPT-model control is <strong>not implemented</strong> in the local worker.</p><div class="agent-facts"><span class="tag">INTERACTIVE ONLY</span><span class="tag">NO PLUS API ACCESS</span></div></article>
+        <article class="panel agent-card claude-agent"><div class="overline violet">02 / IMPLEMENTATION ENGINEER</div><div class="agent-orb">◎</div><h2>Claude Code</h2><p class="muted">The authenticated local Claude Code CLI performs owner-approved changes inside isolated Git worktrees, and can resume across correction rounds.</p><div class="agent-facts"><span class="tag" id="claudeTaskStatus">IDLE</span><span class="tag">LOCAL CLI</span></div></article>
+      </div>
+      <article class="panel section-gap"><div class="panel-heading"><div><div class="overline">INDEPENDENT EVIDENCE CHANNEL</div><h2>Task event stream</h2></div><span class="tag">LOCAL SQLITE</span></div><div class="event-stream" id="agentEvents"><p class="empty">Select a task to inspect its recorded events.</p></div></article>
+    </section>
+
+    <section class="screen" id="page-supervisor" aria-labelledby="svTitle">
+      <header class="sv-head">
+        <div><h1 id="svTitle">Supervisor</h1><p>Codex plans and reviews. Claude Code writes. Tests run sealed in a container.</p></div>
+        <span class="sv-seal" id="svSeal">Checking the container</span>
+      </header>
+      <ul class="sv-problems" id="svProblems" hidden></ul>
+      <div class="sv-error" id="svError" role="alert" hidden></div>
+
+      <form class="sv-goal" id="svGoalForm">
+        <label for="svGoal">Goal</label>
+        <input id="svGoal" maxlength="4000" autocomplete="off" placeholder="What should be built or fixed?">
+        <button type="submit" class="sv-button" id="svPlan">Plan with Codex</button>
+        <label class="sv-consent"><input type="checkbox" id="svShare"> Send this project's files to OpenAI through Codex</label>
+      </form>
+
+      <dl class="sv-readouts">
+        <div><dt>Phases complete</dt><dd id="svDone">0 / 0</dd></div>
+        <div><dt>Correction round</dt><dd id="svRound">None</dd></div>
+        <div><dt>Last test run</dt><dd id="svTests">None</dd></div>
+        <div><dt>Tests ran in</dt><dd id="svWhere">Nothing yet</dd></div>
+      </dl>
+
+      <div class="sv-relay" id="svRelay">
+        <div class="sv-node" data-node="you"><div class="sv-core">You</div><span>Approve and accept</span></div>
+        <div class="sv-link" data-link="codex"></div>
+        <div class="sv-node" data-node="codex"><div class="sv-core">Codex</div><span>Supervisor</span></div>
+        <div class="sv-link" data-link="claude"></div>
+        <div class="sv-node" data-node="claude"><div class="sv-core">Claude</div><span>Engineer</span></div>
+        <div class="sv-link" data-link="chamber"></div>
+        <div class="sv-node sv-chamber" data-node="chamber"><div class="sv-core">Sealed</div><span>Test chamber</span></div>
+      </div>
+      <p class="sv-status" id="svStatus" role="status" aria-live="polite">Idle</p>
+
+      <div class="sv-deck">
+        <div class="sv-panel"><h2>Roadmap</h2><ol class="sv-track" id="svTrack"></ol></div>
+        <div class="sv-panel"><h2 id="svAbout">Exchange</h2><div class="sv-exchange" id="svExchange"></div></div>
+      </div>
+
+      <div class="sv-command">
+        <div><strong id="svNextTitle">Give a goal to begin</strong><p id="svNextText">Codex will propose phases. Nothing is edited until you approve one.</p></div>
+        <div class="sv-actions" id="svActions"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="page-inspection" aria-labelledby="inspectionTitle">
+      <div class="section-head"><div><div class="overline">APPLICATION QUALITY / PHASE 03</div><h1 id="inspectionTitle">Inspection laboratory</h1><p class="section-sub">Inspect actual browser evidence, verified findings, and screenshots produced by approved runs.</p></div><span id="inspectionTaskTag" class="tag">NO TASK SELECTED</span></div>
+      <div class="inspect-grid">
+        <article class="panel viewport-card"><div class="panel-heading"><div><div class="overline">CAPTURED EVIDENCE</div><h2>Application viewport</h2></div><span class="tag">STATIC SCREENSHOT</span></div>
+          <div class="viewport-buttons"><button type="button" data-viewport="desktop" class="button active">▣ Desktop</button><button type="button" data-viewport="tablet" class="button">▥ Tablet</button><button type="button" data-viewport="mobile" class="button">▯ Mobile</button></div>
+          <div class="viewport-stage"><div class="viewport-frame desktop" id="viewportFrame"><div class="mock-browser-bar"><span>● ● ●</span><span id="viewportCaption">Captured viewport / desktop frame</span></div><div class="viewport-body"><img id="evidenceScreenshot" alt="Captured application browser evidence from the selected task" hidden><div class="evidence-empty" id="screenshotEmpty"><div class="empty-symbol">▣</div><strong>No screenshot available</strong><p>Run an approved task with Chromium evidence to display a real application capture.</p></div></div></div></div>
+          <p class="small muted viewport-disclaimer">Viewport buttons resize the evidence frame; they do not fabricate independent tablet/mobile screenshots. Actual per-viewport checks appear in findings.</p>
+        </article>
+        <article class="panel quality-card"><div class="panel-heading"><div><div class="overline">INDEPENDENT INSPECTION</div><h2>Quality signals</h2></div><span class="tag" id="qualityState">NO REPORT</span></div>
+          <div class="quality-summaries"><div><span class="metric-sm" id="qualityIssues">—</span><span class="small muted">Findings</span></div><div><span class="metric-sm" id="qualityRoutes">—</span><span class="small muted">Route checks</span></div><div><span class="metric-sm" id="qualityApis">—</span><span class="small muted">API probes</span></div></div>
+          <label class="field-label" for="findingFilter">Filter findings</label><select id="findingFilter"><option value="all">All inspected findings</option><option value="quality">Quality / accessibility</option><option value="discovery">Routing / responsiveness</option><option value="api">API and resource errors</option></select>
+          <div id="findingsList" class="findings-list"><p class="empty">No inspection report selected.</p></div>
+        </article>
+      </div>
+      <article class="panel section-gap"><div class="panel-heading"><div><div class="overline">AUDIT SUMMARY</div><h2>Verification result</h2></div><span class="tag" id="verdictTag">UNVERIFIED</span></div><div id="inspectionSummary" class="terminal-output">No approved execution evidence is available yet.</div></article>
+      <article class="panel section-gap" id="evidencePanel" aria-labelledby="evidenceTitle">
+        <div class="panel-heading"><div><div class="overline">INDEPENDENT EVIDENCE / ENGINE v2</div><h2 id="evidenceTitle">Evidence report</h2></div>
+          <div class="row"><button type="button" class="button" id="exportEvidenceJson" disabled>⇩ JSON</button><button type="button" class="button" id="exportEvidenceMd" disabled>⇩ Markdown</button></div></div>
+        <div id="evidenceBody" class="evidence-body"><p class="empty">Select a task to load its evidence report.</p></div>
+      </article>
+      <article class="panel section-gap" id="deliveryPanel" aria-labelledby="deliveryTitle">
+        <div class="panel-heading"><div><div class="overline">OWNER-CONTROLLED DELIVERY</div><h2 id="deliveryTitle">Deliver accepted changes</h2></div><button type="button" class="button" id="openDelivery" disabled>Preview delivery</button></div>
+        <p class="small muted">Commit and merge are separate steps that each need your confirmation. NEXUS never pushes.</p>
+        <div id="deliveryBody" class="evidence-body"><p class="empty">Available after you accept a verified mission.</p></div>
+      </article>
+    </section>
+
+    <section class="screen" id="page-projects" aria-labelledby="projectsTitle">
+      <div class="section-head"><div><div class="overline">LOCAL REGISTRY</div><h1 id="projectsTitle">Project management</h1><p class="section-sub">Real registered folders and owner-controlled inspection settings. Nothing here is an invented workspace.</p></div><button id="newProjectButton" class="button primary" type="button">＋ Register project</button></div>
+      <div class="project-grid"><article class="panel"><div class="panel-heading"><div><div class="overline">TRUSTED WORKSPACES</div><h2>Registered projects</h2></div></div><div id="projectCards" class="project-cards"><p class="empty">No projects registered.</p></div></article>
+      <article class="panel"><div class="panel-heading"><div><div class="overline">PROJECT DETAILS</div><h2 id="projectDetailsTitle">Select a project</h2></div></div><div id="projectDetails" class="muted">Choose a local workspace to see its configured inspection capabilities.</div><button id="editProjectButton" type="button" class="button section-gap" disabled>Edit checks & permissions</button></article></div>
+      <article class="panel section-gap" id="projectEditor" hidden><div class="panel-heading"><div><div class="overline">TRUSTED CONFIGURATION</div><h2 id="editorTitle">Register workspace</h2></div><button id="closeEditor" class="button" type="button">Close</button></div>
+        <form id="projectForm" novalidate>
+          <div class="form-grid">
+            <div><label class="field-label" for="regName">Project name</label><input id="regName" maxlength="80" required placeholder="My Cool App" aria-describedby="err-display_name"><small class="field-error" id="err-display_name" data-error-for="display_name" role="alert"></small><small class="muted" id="regIdHint"></small></div>
+            <div><label class="field-label" for="regPath">Project folder (Git repository root)</label><div class="input-row"><input id="regPath" required placeholder="C:\Projects\YourApp" aria-describedby="err-path"><button class="button" type="button" id="browseFolder">Browse…</button></div><small class="field-error" id="err-path" data-error-for="path" role="alert"></small><small class="field-ok" id="pathOk"></small></div>
+          </div>
+          <label class="field-label" for="regTestsText">Test commands <span class="muted">(one command per line, or a JSON array of argument arrays; no shell operators)</span></label>
+          <textarea id="regTestsText" rows="4" spellcheck="false" placeholder="python -m unittest discover -s tests" aria-describedby="testsHelp err-tests"></textarea><small class="field-error" id="err-tests" data-error-for="tests" role="alert"></small>
+          <details class="advanced" id="testsHelp"><summary>How to write test commands</summary>
+            <p class="small muted">Each command is a program followed by its arguments. No shell is used, so <code>&amp;&amp;</code>, pipes, redirects and <code>%VARIABLES%</code> do not work. Put paths that contain spaces in double quotes.</p>
+            <pre class="examples">python -m unittest discover -s tests
+npm test
+"C:\Program Files\nodejs\node.exe" tests\run.js
+git diff --check
+powershell -NoProfile -File scripts\check.ps1</pre>
+            <p class="small muted">The same commands as JSON:</p>
+            <pre class="examples">[["python", "-m", "unittest"], ["npm", "test"]]</pre>
+          </details>
+          <div class="row"><button type="button" class="button" id="validateTests">✓ Validate test configuration</button><span class="small muted">Finds each program. Nothing is run.</span></div>
+          <div id="testsValidation" class="tests-validation" role="status" aria-live="polite"></div>
+          <div class="field-error form-error" data-error-for="form" role="alert"></div>
+          <details id="advancedJson" class="advanced"><summary>Advanced configuration (expert JSON)</summary>
+            <label class="field-label" for="regBrowser">Browser assertions / JSON object</label><textarea id="regBrowser" rows="2">{}</textarea><small class="field-error" data-error-for="browser_checks" role="alert"></small>
+            <label class="field-label" for="regURL">Optional already-running loopback URL (leave empty for managed launch)</label><input id="regURL" placeholder="http://127.0.0.1:3000"><small class="field-error" data-error-for="url" role="alert"></small>
+            <label class="field-label" for="regLaunch">Managed launcher / JSON object or null</label><textarea id="regLaunch" rows="2">null</textarea><small class="field-error" data-error-for="launch" role="alert"></small>
+            <label class="field-label" for="regDiscovery">Approved routes / JSON object or null</label><textarea id="regDiscovery" rows="2">null</textarea><small class="field-error" data-error-for="discovery" role="alert"></small>
+            <label class="field-label" for="regQuality">Quality policy / JSON object or null</label><textarea id="regQuality" rows="2">null</textarea><small class="field-error" data-error-for="quality" role="alert"></small>
+            <div class="consent-list"><label><input id="consentLaunch" type="checkbox"> I authorize execution of this trusted launcher as my Windows account.</label><small class="field-error" data-error-for="consent_launch" role="alert"></small><label><input id="consentDiscovery" type="checkbox"> I authorize browser navigation to these explicit routes; GET/JavaScript may have side effects.</label><small class="field-error" data-error-for="consent_discovery" role="alert"></small><label><input id="consentQuality" type="checkbox"> I authorize the additional API/quality GET checks.</label><small class="field-error" data-error-for="consent_quality" role="alert"></small><label><input id="consentClicks" type="checkbox"> I authorize only safe, idempotent configured browser clicks.</label><small class="field-error" data-error-for="consent_clicks" role="alert"></small></div>
+          </details>
+          <div class="form-actions"><button class="button primary" type="submit" id="saveProject">Save trusted configuration</button><span class="small muted">No Claude run, API charge, merge, or deployment occurs when saving.</span></div>
+        </form>
+      </article>
+    </section>
+
+    <section class="screen" id="page-security" aria-labelledby="securityTitle">
+      <div class="section-head"><div><div class="overline">AUTHORIZATION / TRUST BOUNDARIES</div><h1 id="securityTitle">Security control</h1><p class="section-sub">Transparent boundaries are part of the interface, not decorative status lights.</p></div></div>
+      <div class="security-grid"><article class="panel"><div class="overline green">ENFORCED</div><h2>Owner-controlled execution</h2><div class="security-line">✓ Per-task approval before edits</div><div class="security-line">✓ Isolated Git worktrees</div><div class="security-line">✓ Exact approved browser/API routes</div><div class="security-line">✓ Independent local reviewer and evidence</div><div class="security-line">✓ Explicit final human acceptance</div><div class="security-line">✓ No automatic merge, push or deployment</div></article>
+      <article class="panel"><div class="overline amber">IMPORTANT LIMITATIONS</div><h2>Not implemented as guarantees</h2><div class="security-line warn">△ Full Windows process/OS sandbox</div><div class="security-line warn">△ Always-on direct ChatGPT supervision</div><div class="security-line warn">△ Automatic perceptual visual judgment</div><div class="security-line warn">△ Complete WCAG accessibility certification</div><div class="security-line warn">△ Production API workflows or payments</div><div class="security-line warn">△ Authenticated production deployment</div></article></div>
+      <article class="panel section-gap"><div class="panel-heading"><div><div class="overline">REAL OWNER-APPROVAL LEDGER</div><h2>Task history</h2></div></div><div id="securityLedger" class="event-stream"><p class="empty">No task events selected.</p></div></article>
+    </section>
+
+    <section class="screen" id="page-settings" aria-labelledby="settingsTitle">
+      <div class="section-head"><div><div class="overline">COMMAND CENTER PREFERENCES</div><h1 id="settingsTitle">Interface systems</h1><p class="section-sub">Appearance and refresh preferences are saved on this computer and restored on next launch.</p></div></div>
+      <article class="panel setting-card"><div class="overline">VISUAL IDENTITY</div><h2>Holographic accent</h2><div class="accent-options" role="group" aria-label="Accent selection"><button type="button" data-accent="cyan" class="accent-tile active"><span class="swatch cyan-swatch"></span> Quantum cyan</button><button type="button" data-accent="violet" class="accent-tile"><span class="swatch violet-swatch"></span> Neural violet</button><button type="button" data-accent="gold" class="accent-tile"><span class="swatch gold-swatch"></span> Imperial gold</button></div><div class="divider"></div><label class="setting-line"><span>Ambient animations <span class="small muted">(respects reduced-motion OS setting)</span></span><input id="motionEnabled" type="checkbox" checked></label><div class="divider"></div><label class="field-label" for="refreshInterval">Refresh local evidence</label><select id="refreshInterval"><option value="3000">Every 3 seconds</option><option value="6000" selected>Every 6 seconds</option><option value="15000">Every 15 seconds</option><option value="0">Manual only</option></select></article>
+      <article class="panel section-gap"><div class="overline">LOCAL ENGINE DETAILS</div><h2>Data provenance</h2><p class="muted">Project and task counts come from this computer's configured registry and SQLite database. Inspection diagnostics come from saved supervisor evidence. No decorative performance numbers, invented application screenshots or fictional AI sessions are substituted for missing data.</p><p class="muted">The interface connects only to the temporary 127.0.0.1 HTTP server opened by this process. It requires a random per-launch authorization token and does not call the OpenAI API.</p><div class="terminal-output" id="serverStatus">Establishing local session…</div></article>
+      <article class="panel section-gap" id="diagnosticsPanel"><div class="panel-heading"><div><div class="overline">SYSTEM DIAGNOSTICS</div><h2>Dependencies, authentication and storage</h2></div><button type="button" class="button" id="refreshDiagnostics">↻ Re-check</button></div><div id="diagnosticsBody"><p class="empty">Loading diagnostics…</p></div></article>
+    </section>
+    <footer class="footer"><span>NEXUS / DEVELOPMENT SUPERVISOR v{{VERSION}}</span><span>LOCAL CONTROL · ZERO AUTOMATIC DEPLOYMENTS</span></footer>
+  </main>
+</div>
+</body>
+</html>

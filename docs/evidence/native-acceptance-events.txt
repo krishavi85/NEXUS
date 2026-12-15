@@ -1,0 +1,16 @@
+created: Owner approval required before editing
+state: awaiting_approval -> approved
+state: approved -> running
+isolated: Prepared local branch claude-bridge/task-1
+round: {
+  "round": 1,
+  "review": {
+    "verdict": "REVIEW",
+    "reason": "Configured tests passed; owner must still accept",
+    "instruction": "",
+    "reviewer": "deterministic"
+  },
+  "report_path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-bkg3vqwp\\data\\reports\\1\\round-1.json"
+}
+state: running -> awaiting_review
+state: awaiting_review -> accepted

@@ -1,0 +1,130 @@
+{
+  "claude": "2.1.346 (Claude Code)",
+  "results": [
+    {
+      "check": "packaged portable build under test",
+      "ok": true,
+      "detail": "NEXUS.exe"
+    },
+    {
+      "check": "Claude Code available",
+      "ok": true,
+      "detail": "2.1.346 (Claude Code)"
+    },
+    {
+      "check": "installed window reports 0.8.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "invalid command: Validate explains it",
+      "ok": true,
+      "detail": "\u2715 Command 1\nExecutable\nnot found: no-such-program-nexus\nArguments\n[\"-m\",\"unittest\"]\nResult\nExecutable not found: no-such-program-nexus. It is not in any folder on PATH."
+    },
+    {
+      "check": "invalid command: run refused before Claude Code",
+      "ok": true,
+      "detail": "Test configuration is not valid, so Claude Code was not started. Test command 1: Executable not found: no-such-program-nexus. It is not in any folder on PATH."
+    },
+    {
+      "check": "pasted JSON validates as one command",
+      "ok": true,
+      "detail": "\u2713 Command 1\nExecutable\nC:\\Python315\\python.exe\nArguments\n[\"-m\",\"unittest\"]\nResult\nFound. It has not been run."
+    },
+    {
+      "check": "approval withdrawn after the change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "registry holds one argv array",
+      "ok": true,
+      "detail": "[['python', '-m', 'unittest']]"
+    },
+    {
+      "check": "real Claude mission finished",
+      "ok": true,
+      "detail": "AWAITING REVIEW after 15s"
+    },
+    {
+      "check": "real Claude executable, version and exit code recorded",
+      "ok": true,
+      "detail": "{'requested': '~\\\\.local\\\\bin\\\\claude.EXE', 'found': True, 'path': '~\\\\.local\\\\bin\\\\claude.EXE', 'version': '2.1.346 (Claude Code)', 'exit_code': 0, 'error': None}"
+    },
+    {
+      "check": "Claude output is readable, not blanked",
+      "ok": true,
+      "detail": "{\n \"duration_api_ms\": 6774,\n \"stop_reason\": \"end_turn\",\n \"session_id\": \"42bedc94-5927-480e-b425-64868ecd613b\",\n \"total_c"
+    },
+    {
+      "check": "correct test command executed and passed",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "one engineering round only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "verdict REVIEW",
+      "ok": true,
+      "detail": "{'verdict': 'REVIEW', 'reason': 'Configured tests passed; owner must still accept', 'instruction': '', 'reviewer': 'deterministic'}"
+    },
+    {
+      "check": "original checkout untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "retry wrote a new report without Claude",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "retry kept the original report and baseline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "Markdown export is built as UTF-8 with marker (Save dialog not exercised)",
+      "ok": true,
+      "detail": "[239, 187, 191]"
+    },
+    {
+      "check": "acceptance changes nothing in the repository",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "delivery preview lists calc.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "commit does not move main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "merged into main and verified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "repository clean, nothing pushed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "restart: history, evidence and retries persisted",
+      "ok": true,
+      "detail": "Verification status\nVerdict\nREVIEW \u2014 Configured tests passed; owner must still accept\nTests\n1 passed \u00b7 0 failed \u00b7 0 skipped\nLatest check\nRetry verification 1 (Claude Code was not called)\nEngineering r"
+    },
+    {
+      "check": "restart: saved command shown as it will run",
+      "ok": true,
+      "detail": "python -m unittest"
+    }
+  ]
+}

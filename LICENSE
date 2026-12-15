@@ -1,0 +1,137 @@
+NEXUS SOURCE-AVAILABLE LICENSE
+Version 1.0
+SPDX-style identifier: LicenseRef-NEXUS-Source-Available-1.0
+
+Copyright (c) 2026 Krishan Oedairadjsingh, Singh's Innovation & Advisory. All rights reserved.
+
+NEXUS is source-available, not open source. You may read the source and use NEXUS for free
+for personal and educational purposes, as described below. Every other right is reserved by
+the Licensor.
+
+1. DEFINITIONS
+
+"Software"      The NEXUS source code, documentation, installers, build scripts, tests,
+                evidence files, images and every other file in this repository or in a release
+                made by the Licensor, and any copy or modification of them.
+"Licensor"      The copyright holder named above.
+"You"           The individual (or the educational institution) using the Software.
+"Personal Use"  Use by an individual, for that individual's own purposes, that is not done for
+                an employer, a client, or a business, and not to earn money from the use itself.
+                Using the Software to build software that You own, for Yourself, is Personal Use,
+                even if You later choose to sell or publish what You built (see section 5).
+"Educational Use" Use for learning, teaching or academic research by a student, a teacher or
+                researcher, or an accredited school, college or university, when no fee is
+                charged for the use of the Software itself.
+"Commercial Use" Any use that is not Personal Use or Educational Use, including use by or for a
+                for-profit company, an employer, a client or customer (for example freelance
+                or contract work), use inside a paid product or paid service, and use that is
+                part of a business's operations, whether or not money changes hands.
+"Redistribute"  To give, sell, lend, upload, host, publish or otherwise make the Software or a
+                modified version available to anyone other than Yourself, in source or binary
+                form, on paper or electronically, as a download, a package, a mirror, a
+                container image or a hosted service.
+
+2. WHAT YOU MAY DO FOR FREE
+
+For Personal Use and Educational Use only, You may, without charge:
+  (a) download, install and run the Software;
+  (b) read, study, build and test it;
+  (c) modify it for Your own use, and run Your modified copy;
+  (d) keep as many copies as You need on devices You control;
+  (e) make a private backup;
+  (f) view the repository and make a fork of it on GitHub, to the extent GitHub's Terms of
+      Service give every user of a public repository that right. A fork is subject to this
+      license, must keep this file, and may not be used for anything section 3 requires a
+      separate license for.
+
+3. WHAT REQUIRES A SEPARATE WRITTEN LICENSE FROM THE LICENSOR
+
+You must have a signed or otherwise written commercial license from the Licensor before You:
+  (a) make any Commercial Use of the Software;
+  (b) Redistribute the Software or a modified version, including as part of a larger product,
+      bundle, course material that includes a copy, or collection;
+  (c) sell, rent, lease, sublicense or charge for the Software or for access to it;
+  (d) offer the Software, or functionality taken from it, as a hosted or managed service;
+  (e) rebrand it: remove or change the name NEXUS, the logos, or any copyright, license or
+      attribution notice, or present the Software or a modified version as Your own product
+      or as coming from anyone other than the Licensor;
+  (f) use the Software, or code taken from it, to build a product that competes with it.
+
+Commercial licensing inquiries: open an issue titled "Commercial license" on the
+NEXUS repository where this Software is published. Do not post confidential details in a
+public issue; the Licensor will reply with a private way to continue.
+
+4. LIMITS THAT ALWAYS APPLY
+
+  (a) Keep every copyright, license and attribution notice, including this file and
+      THIRD_PARTY_NOTICES.md, in every copy You are allowed to keep.
+  (b) A modified copy that You run must be marked as modified if You show it to anyone, and
+      it may not claim to be the official NEXUS.
+  (c) No right is granted to the names NEXUS, the NEXUS logo, or any other trademark of the
+      Licensor, except to state truthfully that You use NEXUS.
+  (d) Using the Software for anything unlawful, or to attack or harm another person's
+      computer, is not permitted.
+  (e) Nothing here lets You use the third-party AI tools that NEXUS can drive (for example
+      Claude Code or Codex). Those need their own accounts and are governed by their own
+      terms, which You must follow. NEXUS does not include or resell them.
+
+5. WHAT YOU BUILD WITH NEXUS
+
+The projects, source code, applications and other files that You create or that the AI tools
+create for You while using the Software ("Output") belong to You, or to whoever owns them under
+the terms of the tools that produced them. The Licensor claims no ownership of Output, and
+Output is not a modified version of the Software. This license covers the Software, not Your
+Output. This section does not make Commercial Use of the Software free: work done for an
+employer or a client is Commercial Use.
+
+6. THIRD-PARTY SOFTWARE
+
+The Software includes or depends on third-party software that stays under its own license
+(see THIRD_PARTY_NOTICES.md and the third_party_licenses folder). This license does not change
+those licenses and does not apply to that software. Where a third-party license gives You more
+rights in that software than this license gives You in the Software, You keep those rights in
+that software only.
+
+7. CONTRIBUTIONS
+
+If You send the Licensor a contribution (a pull request, a patch, an idea or text) for
+inclusion in the Software, You give the Licensor a perpetual, worldwide, royalty-free,
+irrevocable, sublicensable license to use, modify, publish and distribute it as part of the
+Software under any terms, including commercial ones, and You confirm that You have the right
+to do so. The Licensor is not required to accept any contribution.
+
+8. TERMINATION
+
+Your rights end automatically if You break this license. If the breach can be fixed, Your
+rights come back when You fix it, unless the Licensor told You in writing of the breach and
+You did not fix it within 30 days. Ending Your rights does not end the Licensor's own rights
+or claims. After termination, stop using the Software and delete Your copies.
+
+9. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT AND
+SECURITY. NEXUS RUNS TESTS AND AI-GENERATED CODE; ITS CONTAINMENT FEATURES REDUCE RISK BUT DO
+NOT PROVIDE COMPLETE ISOLATION, AND YOU USE THEM AT YOUR OWN RISK.
+
+10. LIMITATION OF LIABILITY
+
+TO THE FULLEST EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR ANY INDIRECT, SPECIAL,
+INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOST DATA, LOST PROFITS OR BUSINESS
+INTERRUPTION, ARISING FROM THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THEIR POSSIBILITY.
+THE LICENSOR'S TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO THE AMOUNT YOU PAID FOR THE SOFTWARE
+(ZERO FOR FREE USE). SOME JURISDICTIONS DO NOT ALLOW THESE LIMITS, SO THEY APPLY ONLY TO THE
+EXTENT THE LAW ALLOWS.
+
+11. GENERAL
+
+  (a) This license is governed by the laws of Suriname.
+  (b) If a part of this license cannot be enforced, the rest stays in force.
+  (c) A right not granted here is reserved. Not enforcing a term is not a waiver of it.
+  (d) The Licensor may publish new versions of this license for later releases. A release you
+      already received stays under the version that came with it.
+  (e) This is the whole license for the Software. A commercial license, if You have one,
+      replaces this one for the uses it covers.
+
+This text is not legal advice and has not been reviewed by a lawyer. Anyone relying on it
+should have a lawyer in the relevant jurisdiction review it.

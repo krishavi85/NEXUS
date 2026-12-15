@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "projects": {
+    "example": {
+      "path": "C:\\Projects\\MyTrustedGitProject",
+      "tests": [
+        ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+      ],
+      "url": "http://127.0.0.1:3000"
+    }
+  }
+}

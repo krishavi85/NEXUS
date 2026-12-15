@@ -1,0 +1,73 @@
+name: Bridge quality checks
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+  pull_request:
+  workflow_dispatch:
+# Superseded feature-branch pushes should not consume full browser-test minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  python:
+    name: Unit tests (${{ matrix.os }} / Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compile source
+        run: python -m compileall -q supervisor_core.py supervisor_engine.py supervisor_cli.py supervisor_gui.py supervisor_lock.py supervisor_export.py supervisor_quality.py supervisor_discovery.py supervisor_app_lifecycle.py nexus_server.py tests scripts
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Tk GUI geometry (Xvfb)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1280x800x24" python scripts/smoke_gui_layout.py
+      - name: Install Chromium browser inspection dependencies
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium browser fault detection and repair fixture (no Claude)
+        if: runner.os == 'Linux'
+        run: python scripts/smoke_browser_inspection.py --probe-only
+      - name: Real Chromium worktree inspection and two-round stub correction (no Claude)
+        if: runner.os == 'Linux'
+        run: python scripts/smoke_browser_inspection.py --worktree-stub
+      - name: Isolated app process launch and real Chromium correction (stub engineer only)
+        if: runner.os == 'Linux'
+        run: python scripts/smoke_autonomous_inspection.py --worktree-stub
+      - name: Bounded exact-route discovery and multi-viewport Chromium correction (stub engineer)
+        if: runner.os == 'Linux'
+        run: python scripts/smoke_phase2_discovery.py --worktree-stub
+      - name: Real Chromium Phase 3 accessibility and API quality correction (stub engineer)
+        if: runner.os == 'Linux'
+        run: python scripts/smoke_phase3_quality.py --worktree-stub
+      - name: NEXUS real desktop and mobile UI (live local backend, simulated project only)
+        if: runner.os == 'Linux'
+        run: python scripts/smoke_nexus_dashboard.py
+      - name: Install Chromium for real Windows NEXUS visual acceptance
+        if: runner.os == 'Windows'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+      - name: Real Windows Chromium NEXUS visual and workflow inspection
+        if: runner.os == 'Windows'
+        run: python scripts/smoke_nexus_dashboard.py --screenshot-dir nexus-windows-visual
+      - name: Archive real Windows-rendered NEXUS screenshots
+        if: runner.os == 'Windows' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-windows-visual-${{ github.run_id }}
+          path: nexus-windows-visual/
+          if-no-files-found: warn
+          retention-days: 7
+

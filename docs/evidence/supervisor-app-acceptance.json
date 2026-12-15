@@ -1,0 +1,222 @@
+{
+ "goal": "Make the inventory module correct and complete, exactly as README.md describes it.",
+ "app": "packaged NEXUS.exe",
+ "checks": [
+  {
+   "check": "the packaged app's window is up and authenticated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "a throw-away project registers",
+   "ok": true,
+   "detail": "{'status': 200, 'body': {'name': 'inventory', 'display_name': 'inventory', 'saved': True, 'revision': 1, 'approvals_revoked': [], 'warnings': ''}}"
+  },
+  {
+   "check": "the page says the container is ready, from the installed app",
+   "ok": true,
+   "detail": "Container ready | "
+  },
+  {
+   "check": "Codex planned a roadmap from the page",
+   "ok": true,
+   "detail": "['Correct order calculation and validate inputs', 'Implement alphabetical low-stock reporting', 'Complete regression coverage for both public functions']"
+  },
+  {
+   "check": "the merged result passed its checks (Correct order calculation and validate inputs)",
+   "ok": true,
+   "detail": "Merged into main (675ce7b62f). Post-merge verification: passed."
+  },
+  {
+   "check": "after the merge the page offers closing the phase",
+   "ok": true,
+   "detail": "close"
+  },
+  {
+   "check": "the phase closed from the page (Correct order calculation and validate inputs)",
+   "ok": true,
+   "detail": "completed, next completed, attempts 2"
+  },
+  {
+   "check": "the merged result passed its checks (Implement alphabetical low-stock reporting)",
+   "ok": true,
+   "detail": "Merged into main (7e5d8478c6). Post-merge verification: passed."
+  },
+  {
+   "check": "after the merge the page offers closing the phase",
+   "ok": true,
+   "detail": "close"
+  },
+  {
+   "check": "the phase closed from the page (Implement alphabetical low-stock reporting)",
+   "ok": true,
+   "detail": "completed, next completed, attempts 2"
+  },
+  {
+   "check": "the merged result passed its checks (Complete regression coverage for both public functions)",
+   "ok": true,
+   "detail": "Merged into main (74e6fe54db). Post-merge verification: passed."
+  },
+  {
+   "check": "after the merge the page offers closing the phase",
+   "ok": true,
+   "detail": "close"
+  },
+  {
+   "check": "the phase closed from the page (Complete regression coverage for both public functions)",
+   "ok": true,
+   "detail": "completed, next completed, attempts 2"
+  },
+  {
+   "check": "phases completed from the page",
+   "ok": true,
+   "detail": "3 of 3"
+  },
+  {
+   "check": "tests ran in the container for every attempt",
+   "ok": true,
+   "detail": "['Container', 'Container', 'Container']"
+  },
+  {
+   "check": "the window of the app started here was found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the app exits cleanly when the window is closed",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "the log exists and holds no session token",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "hidden requirement checks pass in the container once every phase is done",
+   "ok": true,
+   "detail": "hidden checks passed"
+  }
+ ],
+ "phases": [
+  {
+   "title": "Correct order calculation and validate inputs",
+   "attempt": 1,
+   "state": "awaiting_acceptance",
+   "next": "review",
+   "readouts": {
+    "phases_complete": "0 / 3",
+    "round": "1 of 3",
+    "last_tests": "1 of 1 passed",
+    "tests_ran_in": "Container"
+   },
+   "objection": "",
+   "merge": "Merged into main (675ce7b62f). Post-merge verification: passed."
+  },
+  {
+   "title": "Implement alphabetical low-stock reporting",
+   "attempt": 1,
+   "state": "awaiting_acceptance",
+   "next": "review",
+   "readouts": {
+    "phases_complete": "1 / 3",
+    "round": "1 of 3",
+    "last_tests": "1 of 1 passed",
+    "tests_ran_in": "Container"
+   },
+   "objection": "",
+   "merge": "Merged into main (7e5d8478c6). Post-merge verification: passed."
+  },
+  {
+   "title": "Complete regression coverage for both public functions",
+   "attempt": 1,
+   "state": "awaiting_acceptance",
+   "next": "review",
+   "readouts": {
+    "phases_complete": "2 / 3",
+    "round": "1 of 3",
+    "last_tests": "1 of 1 passed",
+    "tests_ran_in": "Container"
+   },
+   "objection": "",
+   "merge": "Merged into main (74e6fe54db). Post-merge verification: passed."
+  }
+ ],
+ "plan": [
+  {
+   "title": "Correct order calculation and validate inputs",
+   "acceptance": [
+    "order_total([(10, 3)]) returns 30.",
+    "order_total([(20, 2), (30, 2)]) returns 90.00.",
+    "order_total([(50, 3)]) returns 135.00.",
+    "order_total([(99.99, 1)]) returns 99.99.",
+    "order_total([(1.234, 2)]) returns 2.47.",
+    "Negative prices and negative quantities independently raise ValueError, including when the other value is zero.",
+    "Empty input returns zero, and zero prices or quantities are accepted."
+   ]
+  },
+  {
+   "title": "Implement alphabetical low-stock reporting",
+   "acceptance": [
+    "low_stock({'pear': 2, 'apple': 1, 'banana': 5}, 5) returns ['apple', 'pear'].",
+    "Items whose count equals or exceeds the limit are excluded.",
+    "An empty mapping or a mapping with no qualifying items returns an empty list.",
+    "The original stock mapping remains unchanged."
+   ]
+  },
+  {
+   "title": "Complete regression coverage for both public functions",
+   "acceptance": [
+    "Tests cover subtotals below, exactly at, and above 100.00, including a threshold reached through multiple quantities or lines.",
+    "A test verifies that [(0.004, 1), (0.004, 1)] produces 0.01, and another verifies rounding after discount.",
+    "Separate tests cover negative prices and quantities, including an invalid line following a valid line.",
+    "Tests cover empty orders and valid zero prices and quantities.",
+    "Low-stock tests cover unsorted input, counts below, equal to, and above the limit, empty stock, and no matches.",
+    "All tests use the public inventory module functions and are discoverable by unittest.",
+    "Static review confirms that every behavior specified in README.md has corresponding test coverage."
+   ]
+  }
+ ],
+ "final_phases": [
+  {
+   "title": "Correct order calculation and validate inputs",
+   "state": "completed"
+  },
+  {
+   "title": "Implement alphabetical low-stock reporting",
+   "state": "completed"
+  },
+  {
+   "title": "Complete regression coverage for both public functions",
+   "state": "completed"
+  }
+ ],
+ "exchange_sample": [
+  {
+   "sender": "supervisor",
+   "recipient": "engineer",
+   "text": "APPROVED OWNER REQUEST - ROUND 1/3\nExtend test_inventory.py using the existing unittest framework. Retain the original quantity regression test. Add focused tests for multiple order lines, discount boundaries, final rounding, invalid inputs, zero values, empty orders, and low-stock filtering and ordering. Include a rounding case that distinguishes rounding the final total from rounding individual lines. Use assertRaises for ValueError and explicit expected results. Review the tests against README.md and the implementation without executing commands.\nAcceptance criteria:\n- Tests cover subtotals"
+  },
+  {
+   "sender": "engineer",
+   "recipient": "supervisor",
+   "text": "I extended `test_inventory.py` and kept the original `test_total_uses_quantity` test unchanged. I did not run anything, so none of the tests have been executed. I checked each expected value by hand against `inventory.py`, which uses `Decimal` with `ROUND_HALF_UP`. The only file changed is `test_inventory.py`.\n\nThe new tests are in two `unittest.TestCase` classes, `OrderTotalTests` and `LowStockTests`. They call only `inventory.order_total` and `inventory.low_stock`, and unittest discovery will find them.\n\n**`order_total`**\n- **Discount boundary:** 99.99 gives 99.99, exactly 100 gives 90.0, an"
+  },
+  {
+   "sender": "verifier",
+   "recipient": "supervisor",
+   "text": "{\n \"checks\": \"REVIEW\",\n \"reason\": \"Configured tests passed; owner must still accept\",\n \"tests\": [\n  {\n   \"argv\": [\n    \"python\",\n    \"-m\",\n    \"unittest\"\n   ],\n   \"code\": 0,\n   \"category\": null,\n   \"output\": \"\\n............................\\n----------------------------------------------------------------------\\nRan 28 tests in 0.002s\\n\\nOK\"\n  }\n ]\n}"
+  },
+  {
+   "sender": "supervisor",
+   "recipient": "owner",
+   "text": "Accepted. The original quantity regression test is retained, and the added tests cover all explicitly listed scenarios. The rounding tests distinguish final-total rounding from individual-line rounding and verify rounding after discount. All 28 tests passed under unittest discovery. README.md and inventory.py were not included in the evidence, so their contents could not be independently reviewed."
+  }
+ ],
+ "hidden_checks": {
+  "ran_in": "appcontainer",
+  "status": "completed",
+  "exit": 0,
+  "output": "hidden checks passed"
+ }
+}

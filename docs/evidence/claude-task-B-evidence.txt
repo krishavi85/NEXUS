@@ -1,0 +1,46 @@
+Owner acceptance is blocked: Independent tests did not all pass (FAILED).
+Owner authorization
+PASSED
+Claude Code engineering
+PASSED
+Independent tests
+FAILED
+Browser & API inspection
+NOT REQUESTED
+Review and owner acceptance
+AWAITING REVIEW
+Claude Code execution
+Result
+PASSED
+Executable
+C:\Users\<user>\.local\bin\claude.EXE
+Version
+2.1.346 (Claude Code)
+Exit code
+0
+Duration
+8.179 s
+Timed out
+no
+Standard output (redacted)
+Standard error (redacted)
+Independent tests FAILED
+Command	State	Exit	Duration
+python check.py	FAILED	1	0.196 s
+Output: python check.py
+Browser, route and API inspection NOT REQUESTED
+Stage	State
+browser	NOT REQUESTED
+discovery	NOT CONFIGURED
+quality	NOT CONFIGURED
+
+No browser or API inspection ran. This is not a pass.
+
+File changes
+Change	Path	Type	Size	SHA-256
+MODIFIED	app.py	text	11 B	603f07c14978e83fb4eaaa3fb4a68091e5bebed59d682ed2c11f72bc287806a4
+Preview: app.py
+Git status (untracked included)
+Inspection exclusions and failures
+
+Nothing was excluded or failed inspection.
