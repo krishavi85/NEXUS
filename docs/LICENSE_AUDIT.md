@@ -89,3 +89,8 @@ The proposed license says explicitly (section 4e) that it grants no rights to th
 - Individuals own, and may sell, what they build with NEXUS; work for an employer or client is Commercial Use.
 - Forks are allowed to the extent GitHub's terms require, under this license.
 - Contributions are accepted under the broad grant in section 7.
+
+## Installer tool
+The installer is compiled with Inno Setup, whose compiler reports "Non-commercial use only" without a purchased
+license. The vendor requests that commercial users buy one and states it is not strictly required
+(https://jrsoftware.org/inno-setup/purchase). Whether to buy it is the owner's decision.

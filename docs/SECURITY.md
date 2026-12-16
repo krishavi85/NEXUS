@@ -1,4 +1,12 @@
-# NEXUS v0.8.0 — security model, status and limitations
+# NEXUS 1.0.0: security model, status and limitations
+
+**NEXUS does not provide complete isolation and does not run unattended.** Report a security problem by opening an
+issue on the repository without exploit details; the owner will reply with a private way to continue.
+
+## Credentials
+NEXUS holds no API key. Claude Code and Codex use their own sign-ins and run outside the container, as you.
+Those sign-in files are not copied into the container. Your *saved* environment variables are readable inside it,
+so NEXUS refuses a run while one looks secret; that check is a heuristic.
 
 Evidence: `docs/SECURITY_REVIEW_INDEPENDENT.md` (independent read-only review by a separate
 reviewer agent, with in-process probes), `docs/evidence/*` (real acceptance runs), unit tests.
@@ -44,7 +52,8 @@ integrity guard fails the task if `.git`, `.claude/settings*.json`, `.gitattribu
 `--disable-slash-commands` so project-level hooks are not loaded; the backend (not just the UI)
 refuses owner acceptance when verification is missing, failed/skipped, incomplete or empty.
 
-## Open limitations (not fixed in v0.8.0)
+## Open limitations
+The first item applies to ordinary missions (Command page), not to the tests of supervised missions.
 1. **No OS sandbox.** Claude Code, test commands, launchers and Playwright run as your Windows
    user. Environment scrubbing does **not** apply to the Claude CLI itself (it needs its own
    credentials/environment) and only removes variables whose *names* look secret.

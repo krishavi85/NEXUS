@@ -1,27 +1,41 @@
-# NEXUS v1.0.0: supervised missions in a contained executor
+# NEXUS 1.0.0: supervised AI development on Windows
 
-Includes everything in v0.8.1 (test-command parsing and verification hardening) plus the supervisor work.
-Application data, registered projects and mission history are kept.
+NEXUS runs the loop between two AI assistants on your own computer: Codex plans and reviews, Claude Code writes,
+NEXUS gathers the evidence, and you approve. No copying prompts between them.
 
-## New
-- **Supervisor page.** Give a goal. Codex (signed in with your ChatGPT subscription) plans phases and reviews;
-  Claude Code writes; NEXUS gathers the evidence. You approve each phase, accept the result, and commit and
+![The Supervisor page](screenshots/supervisor.png)
+
+## What is in it
+- **Supervisor page.** Give a goal. Codex proposes phases. You approve each phase, accept the result, and commit and
   merge it yourself. Nothing is pushed or released automatically.
-- **Tests run only inside a Windows AppContainer** for supervised missions: approved files only, a private
-  Python copy (links refused), no network by default, time, memory, process and output limits, cleanup, and no
-  fallback to your own account. A project the container cannot run is refused with the reason.
-- **Works from the installed app.** It copies a real Python installation found on the machine for the container.
-- After you merge a phase's work, the page offers closing the phase.
+- **Correction loop.** When a test fails, NEXUS sends the failure back to Claude Code. When tests pass, Codex
+  reviews the change against the phase's requirements and can send a correction. At most three rounds per run.
+- **Tests run in a Windows AppContainer** for supervised missions: approved files only, a private copy of Python, no
+  network by default, limits on time, memory, processes and output. No fallback to your own account.
+- **History** of conversations, decisions and evidence is kept and survives a restart.
+- Installer, portable ZIP and checksums. Existing data from 0.8.0 is kept.
 
-## Evidence
-- 493 tests pass on Windows (3 skipped).
-- A packaged `NEXUS.exe` ran a real Codex + Claude Code mission from its own window: 3 of 3 phases, every
-  test inside the container (`docs/evidence/supervisor-app-acceptance.json`).
-- Independent reviews of the page, the installed-app change and this round; findings fixed.
+## Verified on the release build
+Records are in [evidence](evidence):
+- Installer: install, upgrade from 0.8.0, downgrade refusal, failed-upgrade rollback, uninstall, data preserved
+  (`installer-acceptance.json`).
+- Desktop window, native folder dialog, and a real Claude Code task (`desktop-acceptance-packaged-exe.json`,
+  `folder-dialog-acceptance.json`, `native-acceptance.json`).
+- Real Codex and Claude Code through the packaged app, two phases (`supervisor-app-acceptance.json`).
+- The correction loop, with one **deliberately injected defect** that the tests could not catch: Codex named it,
+  Claude Code fixed it, and the history was there after restarting the app (`correction-acceptance.json`).
+  The harness ran the loop from source and used the packaged app for the restart check.
 
-## Not claimed
-- Complete isolation. Claude Code, Codex and Git run outside the container as you; saved environment variables
-  are readable inside it; disk writes are not limited. See `docs/SECURITY.md` and `docs/KNOWN_ISSUES.md`.
-- Unattended execution: autonomy levels 3 and 4 are refused.
-- A Windows Sandbox backend: design only.
-- Signed binaries: none (SmartScreen will warn).
+## Read before you rely on it
+- **Containment is not complete isolation.** Claude Code, Codex and Git run outside the container, as you. Saved
+  environment variables are readable inside it. Disk writes are not limited. See [SECURITY.md](SECURITY.md).
+- **Not unattended.** Every phase needs your approval. Autonomy levels 3 and 4 are refused.
+- **The supervisor can be wrong.** In one test run Codex asked Claude Code to restore a function that had never
+  existed. Claude Code declined, at the cost of a round. Read the diff before you accept.
+- **Unsigned binaries.** SmartScreen will warn.
+
+## License
+Source-available and proprietary: free for personal and educational use. Commercial use, redistribution, resale and
+rebranding need a written license. See [LICENSE](../LICENSE) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+Requirements and installation: [INSTALL.md](INSTALL.md). Limitations: [KNOWN_ISSUES.md](KNOWN_ISSUES.md).

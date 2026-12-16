@@ -1,5 +1,8 @@
-# Known issues and limitations (v0.8.1 and the supervised work)
+# Known issues and limitations (1.0.0)
 
+* **The supervisor can be wrong.** Codex reviews only the evidence it is given. In testing it once asked for a
+  function to be "restored" that had never existed, which used up a correction round. Read the diff yourself.
+* **A rolled-back silent upgrade exits with code 0.** Check `logs\installer.log` after an unattended install.
 * **Unsigned binaries.** No code-signing certificate was available; Windows SmartScreen will warn.
 * **Git worktree isolation is not an OS sandbox.** Claude Code runs as your Windows user. NEXUS restricts
   its tool list and working directory. In an ordinary mission (Command page), project test commands and managed
@@ -27,7 +30,9 @@
 * **Test-only diagnostic flag** `--test-cdp-port` opens a loopback WebView2 debugging port. Off by default.
 * **pywebview message channel stays enabled** (carries `confirm()`); with no `js_api` it can only move the
   window, show a message box or print to console.
-* **Inno Setup 6.7.3 is licensed for non-commercial use** unless a commercial license is purchased.
+* **Installer tool.** The installer is built with Inno Setup, whose compiler reports "Non-commercial use only"
+  without a purchased license. Its vendor asks commercial users to buy one and says this is not strictly required
+  (https://jrsoftware.org/inno-setup/purchase). Its license text permits commercial use.
 * Python 3.15.0 is a very new interpreter; all dependencies were verified only on it.
 * If NEXUS is force-killed mid-task, a Windows Job Object terminates Claude and its children; the task is marked
   failed on next start and the partial worktree is kept for inspection.

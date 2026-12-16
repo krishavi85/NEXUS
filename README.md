@@ -10,6 +10,8 @@ the result, and commit and merge it yourself.
 **Version 1.0.0.** There are no paid API keys and no third-party gateway: NEXUS uses the command-line tools you
 already have installed and signed in. Nothing is pushed, merged, released or deployed automatically.
 
+![The NEXUS Supervisor page](docs/screenshots/supervisor.png)
+
 ## What it does
 
 - **Supervisor page.** Give a goal. Codex proposes phases and, after each one, reviews the evidence. Only content
