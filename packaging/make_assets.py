@@ -54,7 +54,8 @@ def main():
     fileType=0x1, subtype=0x0, date=(0, 0)),
   kids=[
     StringFileInfo([StringTable('040904B0', [
-      StringStruct('CompanyName', 'NEXUS'),
+      StringStruct('CompanyName', "Singh's Innovation & Advisory"),
+      StringStruct('LegalCopyright', "Copyright (c) 2026 Krishan Oedairadjsingh, Singh's Innovation & Advisory"),
       StringStruct('FileDescription', 'NEXUS AI Development Command Center'),
       StringStruct('FileVersion', '{__version__}'),
       StringStruct('InternalName', 'NEXUS'),
@@ -64,7 +65,7 @@ def main():
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
 )
-""", encoding="utf-8")
+""", encoding="utf-8", newline="\n")
     print("assets written for", __version__)
 
 
