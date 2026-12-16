@@ -19,12 +19,12 @@ This file was generated from the license files of the exact versions in the NEXU
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause (either; NEXUS relies on BSD-2-Clause) | https://github.com/pypa/packaging |
 | typing_extensions | 4.16.0 | PSF-2.0 | https://github.com/python/typing_extensions |
 | Playwright for Python | 1.66.0 | Apache-2.0 | https://github.com/Microsoft/playwright-python |
-| proxy_tools | 0.1.0 | MIT (declared in package metadata; the package ships no license text) | https://github.com/jtushman/proxy_tools |
+| proxy_tools | 0.1.0 | BSD (upstream LICENSE.txt and source header; the package metadata says MIT) | https://github.com/jtushman/proxy_tools |
 | CPython runtime (python3xx.dll and the standard library) | 3.15.0 | PSF-2.0, plus the licenses of the libraries it embeds (see the Python license file) | https://www.python.org |
 | Node.js (`node.exe`, used by the Playwright driver) and the libraries compiled into it | see file | MIT and the licenses listed in the file | https://nodejs.org |
 | Playwright driver (npm `playwright-core` and the npm packages inlined into it) | 1.66.0 | Apache-2.0 and the licenses listed in the files | https://github.com/microsoft/playwright |
 | PyInstaller bootloader (embedded in `NEXUS.exe` and `nexus-cli.exe`) | 6.22.3 | GPL-2.0-or-later with a special exception that permits non-free programs | https://pyinstaller.org |
-| Microsoft Edge WebView2 .NET libraries (`Microsoft.Web.WebView2.Core.dll`, `...WinForms.dll`, shipped inside pywebview) | 1.0.3856.49 | Microsoft license (proprietary, redistributable); text not shipped by pywebview, **to be confirmed** | https://developer.microsoft.com/microsoft-edge/webview2/ |
+| Microsoft Edge WebView2 SDK libraries (`Microsoft.Web.WebView2.Core.dll`, `...WinForms.dll`, `WebView2Loader.dll`, shipped inside pywebview) | 1.0.3856.49 | BSD-3-Clause (license file of the Microsoft.Web.WebView2 NuGet package) | https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3856.49/License |
 | Microsoft Visual C++ runtime (`VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`) | as built | Microsoft Visual C++ Redistributable terms | https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files |
 | Inno Setup (installer stub inside `NEXUS-Setup-*.exe`) | 6 | Inno Setup License (permits commercial use and redistribution; notices must be retained) | https://jrsoftware.org/isinfo.php |
 
@@ -412,7 +412,34 @@ Project: https://github.com/Microsoft/playwright-python
 
 ### proxy_tools 0.1.0
 
-Author as recorded in the package metadata: Jonathan Tushman. License declared in the package metadata and classifiers: MIT. The package contains no license file, so no copyright line or license text can be reproduced from it; the standard MIT text applies as declared. Source: https://github.com/jtushman/proxy_tools
+The package metadata declares MIT, but the source header of `proxy_tools/__init__.py` says BSD (code extracted from Werkzeug) and the upstream repository's `LICENSE.txt` is the BSD text below, which the wheel omits. NEXUS complies with the BSD text:
+
+```text
+The BSD License (BSD)
+
+Copyright (c) 2013 Armin Ronacher
+Copyright (c) 2014 Jonathan Tushman
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
 
 ### CPython 3.15.0 runtime
 
@@ -426,9 +453,41 @@ Copyright (c) Microsoft Corporation. The Playwright driver is licensed under Apa
 
 The bootloader is under GPL-2.0-or-later **with a special exception** that expressly allows using PyInstaller to build and distribute programs under any license, commercial ones included. The text is in `third_party_licenses/pyinstaller/COPYING-pyinstaller.txt`. NEXUS does not link PyInstaller's GPL-covered code into its own source; only the bootloader executable stub is embedded in the generated executables.
 
-### Microsoft components
+### Microsoft Edge WebView2 SDK libraries
 
-The WebView2 .NET libraries, the Visual C++ runtime and the WebView2 Runtime are Microsoft products distributed under Microsoft's own terms and are not covered by the NEXUS license. Copyright (c) Microsoft Corporation.
+```text
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * The name of Microsoft Corporation, or the names of its contributors
+may not be used to endorse or promote products derived from this
+software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### Other Microsoft components
+
+The Visual C++ runtime DLLs are redistributed under Microsoft's Visual C++ Redistributable terms; the WebView2 Runtime is installed separately by the user under Microsoft's terms. Neither is covered by the NEXUS license. Copyright (c) Microsoft Corporation.
 
 ### Inno Setup
 

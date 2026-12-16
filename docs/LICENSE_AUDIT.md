@@ -14,8 +14,8 @@ strong-copyleft license (GPL, LGPL, AGPL, MPL, SSPL). A proprietary license for 
 shipped component, because each one is permissive or has an explicit exception, and none of them dictates the license of
 the program that uses it.
 
-Four items need action before release (details below): ship the notices inside the installer, obtain the WebView2 license
-text, add `proxy_tools` attribution by hand, and have the license reviewed by a lawyer.
+The installer and the portable ZIP both carry the license files, and every build is checked against this audit by
+`scripts/verify_release_contents.py`. Lawyer review of the license text is still outstanding.
 
 ## What the repository itself contains
 
@@ -41,13 +41,13 @@ text, add `proxy_tools` attribution by hand, and have the license reviewed by a 
 | setuptools | 84.2.1 | MIT | Keep notice and text | No |
 | packaging | 26.4 | Apache-2.0 or BSD-2-Clause | Use the BSD-2 option; keep text | No |
 | typing_extensions | 4.16.0 | PSF-2.0 | Keep notice and text | No |
-| proxy_tools | 0.1.0 | MIT (declared) | Package has **no license file**; attribution recorded from metadata | No, but see action 3 |
+| proxy_tools | 0.1.0 | BSD (upstream `LICENSE.txt` and source header; metadata says MIT) | Wheel omits the text; reproduced from upstream | No |
 | Playwright for Python | 1.66.0 | Apache-2.0 | Keep LICENSE and NOTICE; mark changes (none made) | No |
 | Playwright driver (npm) with inlined npm packages | 1.66.0 | Apache-2.0 plus MIT, ISC, BSD and similar listed in its notice files | Keep `NOTICE`, `ThirdPartyNotices`, sidecar `.LICENSE` files | No |
 | Node.js `node.exe` with V8, OpenSSL, ICU, libuv, zlib and others | bundled by Playwright | MIT plus listed permissive licenses | Keep the Node `LICENSE` | No (see note 1) |
 | CPython runtime and embedded libraries | 3.15.0 | PSF-2.0, plus OpenSSL (Apache-2.0), libffi (MIT), expat (MIT), zlib, bzip2, liblzma, zstd, libmpdec, SQLite (public domain) | Keep the Python `LICENSE.txt` | No |
 | PyInstaller bootloader stub inside `NEXUS.exe` / `nexus-cli.exe` | 6.22.3 | GPL-2.0-or-later **with exception** allowing non-free and commercial programs | Keep the COPYING text | No (see note 2) |
-| Microsoft WebView2 .NET libraries (inside pywebview) | 1.0.3856.49 | Microsoft proprietary, redistributable | **Text not shipped by pywebview; not verified here** | Not a conflict; verify terms (action 2) |
+| Microsoft WebView2 SDK libraries (inside pywebview) | 1.0.3856.49 | BSD-3-Clause, from the NuGet package license file for that exact version | Reproduce notice and text in binary distributions | No |
 | Microsoft Visual C++ runtime DLLs | as built | Microsoft redistributable terms | Distribute unmodified, with the app | No |
 | Inno Setup installer stub | 6 | Inno Setup License | Retain notices; do not misrepresent origin; text copied verbatim | No |
 
@@ -77,30 +77,15 @@ against the local PyInstaller build (an earlier local build; I did not rebuild 1
 
 The proposed license says explicitly (section 4e) that it grants no rights to these tools.
 
-## Actions before release
+## Open items
 
-1. **Ship the notices inside the installer and portable build.** Source distribution is covered by the files in this
-   repository. The binary installer must also carry `LICENSE`, `THIRD_PARTY_NOTICES.md` and `third_party_licenses\`.
-   `packaging/nexus.iss` now installs them next to `NEXUS.exe`. The portable zip step (if any) must copy the same files.
-2. **Obtain the WebView2 SDK license text** from Microsoft's package (`Microsoft.Web.WebView2` NuGet package license) and add it
-   to `third_party_licenses/`. I could not read it from the pywebview wheel, and I did not find an authoritative copy online,
-   so I have not stated its terms.
-3. **`proxy_tools` 0.1.0** declares MIT but ships no license text or copyright line. Options: keep the attribution already
-   recorded in the notices, ask the author for the file, or replace the package (pywebview depends on it).
-4. **Lawyer review** of `LICENSE`, in particular: the definition of Commercial Use (freelance and client work), the
-   Output clause, the fork allowance, the liability cap, the governing-law line, and whether a contributor license
-   agreement is needed instead of the short contribution clause.
-5. **Fill in the placeholders**: copyright holder's legal name, commercial-license contact, governing law and venue.
-6. **Trademark**: the license reserves the NEXUS name, but a name search was not part of this audit. "NEXUS" is a common
-   word that other software products use.
-7. **GitHub shows "Other"** for the license, as it does for any custom text. That is expected.
+1. **Lawyer review** of `LICENSE`, in particular: the definition of Commercial Use, the Output clause, the fork
+   allowance, the liability cap, and whether it holds up under the law of Suriname.
+2. **Trademark**: the license reserves the NEXUS name, but no name search was part of this audit.
+3. **GitHub shows "Other"** for the license, as it does for any custom text. That is expected.
 
-## Decisions for the owner
+## Owner decisions (approved 2026-12-16)
 
-1. **Output ownership (section 5).** The draft lets an individual build software with NEXUS for themselves and sell it, while
-   work for an employer or client is Commercial Use. The stricter alternative is that any commercial gain made with NEXUS
-   needs a license. The stricter version is simpler to state and much harder to enforce.
-2. **Forks.** GitHub's terms let anyone fork a public repository. The draft acknowledges that and restricts what a fork may do.
-   Keeping the repository private and distributing builds only would avoid forks, at the cost of the source being unreadable.
-3. **Contributions.** The draft takes a broad license to contributions. If you want outside contributions, consider a formal CLA;
-   if not, you can say that pull requests are not accepted.
+- Individuals own, and may sell, what they build with NEXUS; work for an employer or client is Commercial Use.
+- Forks are allowed to the extent GitHub's terms require, under this license.
+- Contributions are accepted under the broad grant in section 7.

@@ -38,6 +38,10 @@ Remove-Item -Recurse -Force build\dist, build\work -ErrorAction SilentlyContinue
 & $Py -m PyInstaller --noconfirm --distpath build\dist --workpath build\work packaging\nexus.spec
 if ($LASTEXITCODE) { throw "PyInstaller failed" }
 
+# The license terms travel with every binary: the installer and the portable ZIP both package build\dist\NEXUS.
+Copy-Item LICENSE, THIRD_PARTY_NOTICES.md -Destination build\dist\NEXUS
+Copy-Item -Recurse third_party_licenses -Destination build\dist\NEXUS
+
 New-Item -ItemType Directory -Force $Out | Out-Null
 $IsccArgs = @("/DAppVersion=$Version", "/DSourceDir=$Root\build\dist\NEXUS", "/O$Out")
 if ($Test) { $IsccArgs += "/DFORCE_SELFTEST_FAIL=1"; $IsccArgs += "/FNEXUS-Setup-TESTFAIL-v$Version-x64" }
@@ -54,6 +58,10 @@ if (-not $Test) {
     $Zip = Join-Path $Out "NEXUS-v$Version-x64-portable.zip"
     if (Test-Path $Zip) { Remove-Item $Zip }
     Compress-Archive -Path "build\dist\NEXUS\*" -DestinationPath $Zip
+}
+if (-not $Test) {
+    & $Py scripts\verify_release_contents.py $Zip --out (Join-Path $Out "CONTENTS.json")
+    if ($LASTEXITCODE) { throw "release contents check failed" }
 }
 $sums = Get-ChildItem $Out -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } |
     ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
