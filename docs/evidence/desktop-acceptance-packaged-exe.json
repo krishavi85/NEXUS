@@ -1,11 +1,11 @@
 {
-  "home": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-desktop-acc-u_ft_no_",
+  "home": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-desktop-acc-bap1qbfi",
   "argv": [
-    "<repo>/build/dist/NEXUS/NEXUS.exe",
+    "C:/Users/<user>/AppData/Local/Temp/claude/s/381074492594/scratchpad/portable/NEXUS.exe",
     "--data-dir",
-    "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-desktop-acc-u_ft_no_",
+    "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-desktop-acc-bap1qbfi",
     "--test-cdp-port",
-    "52445"
+    "51285"
   ],
   "results": [
     {
@@ -16,7 +16,7 @@
     {
       "check": "NEXUS UI authenticated inside embedded WebView2",
       "ok": true,
-      "detail": "http://127.0.0.1:52449/"
+      "detail": "http://127.0.0.1:64701/"
     },
     {
       "check": "window title",
@@ -26,7 +26,7 @@
     {
       "check": "loopback origin",
       "ok": true,
-      "detail": "http://127.0.0.1:52449/"
+      "detail": "http://127.0.0.1:64701/"
     },
     {
       "check": "version shown in window",
@@ -36,22 +36,22 @@
     {
       "check": "running in Edge WebView2 (Edg/)",
       "ok": true,
-      "detail": "me/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+      "detail": "me/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
     },
     {
       "check": "navigation blocked: http://example.invalid/",
       "ok": true,
-      "detail": "http://127.0.0.1:52449/"
+      "detail": "http://127.0.0.1:64701/"
     },
     {
       "check": "navigation blocked: http://127.0.0.1:9/",
       "ok": true,
-      "detail": "http://127.0.0.1:52449/"
+      "detail": "http://127.0.0.1:64701/"
     },
     {
       "check": "navigation blocked: https://example.com/",
       "ok": true,
-      "detail": "http://127.0.0.1:52449/"
+      "detail": "http://127.0.0.1:64701/"
     },
     {
       "check": "window.open blocked",
@@ -86,7 +86,7 @@
     {
       "check": "window state persisted",
       "ok": true,
-      "detail": "{'x': 120, 'y': 90, 'width': 1100, 'height': 720, 'maximized': False}"
+      "detail": "{'x': 120, 'y': 90, 'width': 660, 'height': 500, 'maximized': False}"
     },
     {
       "check": "no orphan process left",

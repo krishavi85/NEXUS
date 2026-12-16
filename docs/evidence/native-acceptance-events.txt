@@ -1,7 +1,12 @@
 created: Owner approval required before editing
 state: awaiting_approval -> approved
+approved-config: {"revision": 1, "sha256": "c1ed1e15a3f1b99c569d439c4a636255626d5c98f34ba36eb95e6d852969002b"}
 state: approved -> running
 isolated: Prepared local branch claude-bridge/task-1
+artifact: {"name": "baseline-inventory.json", "sha256": "c4d00d648c5a0e5c078096f81102facc4f9204a3f9b60c234d36b30a59186d3d"}
+engineer-started: 1
+engineer-finished: 1
+artifact: {"name": "round-1.json", "sha256": "560a1a87c7c083d0997f88a4e450ff8a0369eb2daaa60fe4f866ce641f9985c1"}
 round: {
   "round": 1,
   "review": {
@@ -10,7 +15,7 @@ round: {
     "instruction": "",
     "reviewer": "deterministic"
   },
-  "report_path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-bkg3vqwp\\data\\reports\\1\\round-1.json"
+  "report_path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-41j9bdsx\\data\\reports\\1\\round-1.json"
 }
 state: running -> awaiting_review
 state: awaiting_review -> accepted

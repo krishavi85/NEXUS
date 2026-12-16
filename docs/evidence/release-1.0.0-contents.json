@@ -1,0 +1,26 @@
+{
+  "package": "NEXUS-v1.0.0-x64-portable.zip",
+  "files": 328,
+  "license_files": 28,
+  "third_party_modules": [
+    "_distutils_hack",
+    "bottle",
+    "cffi",
+    "clr",
+    "clr_loader",
+    "greenlet",
+    "packaging",
+    "playwright",
+    "proxy_tools",
+    "pycparser",
+    "pythonnet",
+    "setuptools",
+    "typing_extensions",
+    "webview"
+  ],
+  "distributions": [
+    "playwright-1.66.0.dist-info"
+  ],
+  "nexus_exe_sha256": "a7f55bcee67ca7a98483da81ba2d27a35b4fe55f74286b33d5e060ff00fac9ac",
+  "problems": []
+}

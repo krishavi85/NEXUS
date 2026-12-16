@@ -1,5 +1,5 @@
 {
-  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-bkg3vqwp",
+  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-41j9bdsx",
   "results": [
     {
       "check": "real Claude Code CLI present",
@@ -29,7 +29,7 @@
     {
       "check": "file exists in the isolated worktree",
       "ok": true,
-      "detail": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-bkg3vqwp\\data\\worktrees\\Native-Acceptance-1\\acceptance-test.txt"
+      "detail": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-native-acc-41j9bdsx\\data\\worktrees\\Native-Acceptance-1\\acceptance-test.txt"
     },
     {
       "check": "file content is exactly NEXUS_NATIVE_ACCEPTANCE_OK (optional trailing newline only)",
@@ -79,7 +79,7 @@
     {
       "check": "Claude execution duration recorded",
       "ok": true,
-      "detail": "6.725"
+      "detail": "6.74"
     },
     {
       "check": "independent acceptance test executed and passed",
@@ -134,7 +134,7 @@
     {
       "check": "task history records approval, run and acceptance",
       "ok": true,
-      "detail": "['isolated: Prepared local branch claude-bridge/task-1', 'round: {\\n  \"round\": 1,\\n  \"review\": {\\n    \"verdict\": \"REVIEW\",\\n    \"reason\": \"Configured tests passed; owner must still accept\",\\n    \"instruction\": \"\",\\n    \"reviewer\": \"deterministic\"\\n  },\\n  \"report_path\": \"C:\\\\\\\\Users\\\\\\\\<user>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\nexus-native-acc-bkg3vqwp\\\\\\\\data\\\\\\\\reports\\\\\\\\1\\\\\\\\round-1.json\"\\n}', 'sta"
+      "detail": "['artifact: {\"name\": \"round-1.json\", \"sha256\": \"560a1a87c7c083d0997f88a4e450ff8a0369eb2daaa60fe4f866ce641f9985c1\"}', 'round: {\\n  \"round\": 1,\\n  \"review\": {\\n    \"verdict\": \"REVIEW\",\\n    \"reason\": \"Configured tests passed; owner must still accept\",\\n    \"instruction\": \"\",\\n    \"reviewer\": \"deterministic\"\\n  },\\n  \"report_path\": \"C:\\\\\\\\Users\\\\\\\\<user>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\nexus-native-acc"
     }
   ]
 }

@@ -1,0 +1,5 @@
+fcef55460dfd1fb67bd148c791b04878ab78b165ec528e782481e683fd4d8a5d  CONTENTS.json
+ce28e6f2a37f86284d5b6d47227e3355512a4234a8aaef95e8c68bfc2e3cad0d  NEXUS-Setup-v1.0.0-x64.exe
+3ce46d448048015164e402d07716cb4f00fffb148daec9e491620a670dac0032  NEXUS-v1.0.0-x64-portable.zip
+build commit: c6a20694f0cbc228701da396bb29f87906b23072 (dirty tree: False)
+a7f55bcee67ca7a98483da81ba2d27a35b4fe55f74286b33d5e060ff00fac9ac  NEXUS.exe (inside NEXUS-v1.0.0-x64-portable.zip / installed {app})

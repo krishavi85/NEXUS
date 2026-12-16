@@ -20,12 +20,12 @@
   {
    "check": "Codex planned a roadmap from the page",
    "ok": true,
-   "detail": "['Correct order calculation and validate inputs', 'Implement alphabetical low-stock reporting', 'Complete regression coverage for both public functions']"
+   "detail": "['Correct order totals and input validation', 'Implement low-stock reporting', 'Complete regression coverage for the README contract']"
   },
   {
-   "check": "the merged result passed its checks (Correct order calculation and validate inputs)",
+   "check": "the merged result passed its checks (Correct order totals and input validation)",
    "ok": true,
-   "detail": "Merged into main (675ce7b62f). Post-merge verification: passed."
+   "detail": "Merged into main (f5b01ba33e). Post-merge verification: passed."
   },
   {
    "check": "after the merge the page offers closing the phase",
@@ -33,29 +33,14 @@
    "detail": "close"
   },
   {
-   "check": "the phase closed from the page (Correct order calculation and validate inputs)",
+   "check": "the phase closed from the page (Correct order totals and input validation)",
    "ok": true,
-   "detail": "completed, next completed, attempts 2"
+   "detail": "completed, next completed, attempts 1"
   },
   {
-   "check": "the merged result passed its checks (Implement alphabetical low-stock reporting)",
+   "check": "the merged result passed its checks (Implement low-stock reporting)",
    "ok": true,
-   "detail": "Merged into main (7e5d8478c6). Post-merge verification: passed."
-  },
-  {
-   "check": "after the merge the page offers closing the phase",
-   "ok": true,
-   "detail": "close"
-  },
-  {
-   "check": "the phase closed from the page (Implement alphabetical low-stock reporting)",
-   "ok": true,
-   "detail": "completed, next completed, attempts 2"
-  },
-  {
-   "check": "the merged result passed its checks (Complete regression coverage for both public functions)",
-   "ok": true,
-   "detail": "Merged into main (74e6fe54db). Post-merge verification: passed."
+   "detail": "Merged into main (947ef73e64). Post-merge verification: passed."
   },
   {
    "check": "after the merge the page offers closing the phase",
@@ -63,7 +48,22 @@
    "detail": "close"
   },
   {
-   "check": "the phase closed from the page (Complete regression coverage for both public functions)",
+   "check": "the phase closed from the page (Implement low-stock reporting)",
+   "ok": true,
+   "detail": "completed, next completed, attempts 1"
+  },
+  {
+   "check": "the merged result passed its checks (Complete regression coverage for the README contract)",
+   "ok": true,
+   "detail": "Merged into main (3bf613d9c9). Post-merge verification: passed."
+  },
+  {
+   "check": "after the merge the page offers closing the phase",
+   "ok": true,
+   "detail": "close"
+  },
+  {
+   "check": "the phase closed from the page (Complete regression coverage for the README contract)",
    "ok": true,
    "detail": "completed, next completed, attempts 2"
   },
@@ -100,7 +100,7 @@
  ],
  "phases": [
   {
-   "title": "Correct order calculation and validate inputs",
+   "title": "Correct order totals and input validation",
    "attempt": 1,
    "state": "awaiting_acceptance",
    "next": "review",
@@ -111,10 +111,10 @@
     "tests_ran_in": "Container"
    },
    "objection": "",
-   "merge": "Merged into main (675ce7b62f). Post-merge verification: passed."
+   "merge": "Merged into main (f5b01ba33e). Post-merge verification: passed."
   },
   {
-   "title": "Implement alphabetical low-stock reporting",
+   "title": "Implement low-stock reporting",
    "attempt": 1,
    "state": "awaiting_acceptance",
    "next": "review",
@@ -125,10 +125,10 @@
     "tests_ran_in": "Container"
    },
    "objection": "",
-   "merge": "Merged into main (7e5d8478c6). Post-merge verification: passed."
+   "merge": "Merged into main (947ef73e64). Post-merge verification: passed."
   },
   {
-   "title": "Complete regression coverage for both public functions",
+   "title": "Complete regression coverage for the README contract",
    "attempt": 1,
    "state": "awaiting_acceptance",
    "next": "review",
@@ -139,55 +139,53 @@
     "tests_ran_in": "Container"
    },
    "objection": "",
-   "merge": "Merged into main (74e6fe54db). Post-merge verification: passed."
+   "merge": "Merged into main (3bf613d9c9). Post-merge verification: passed."
   }
  ],
  "plan": [
   {
-   "title": "Correct order calculation and validate inputs",
+   "title": "Correct order totals and input validation",
    "acceptance": [
     "order_total([(10, 3)]) returns 30.",
-    "order_total([(20, 2), (30, 2)]) returns 90.00.",
-    "order_total([(50, 3)]) returns 135.00.",
+    "order_total([(20, 2), (30, 2)]) returns 90.",
+    "order_total([(50, 3)]) returns 135.",
     "order_total([(99.99, 1)]) returns 99.99.",
-    "order_total([(1.234, 2)]) returns 2.47.",
-    "Negative prices and negative quantities independently raise ValueError, including when the other value is zero.",
-    "Empty input returns zero, and zero prices or quantities are accepted."
+    "Negative prices and negative quantities each raise ValueError, even when the other value is zero.",
+    "An empty order returns 0, and rounding occurs only after calculating the complete order and any discount."
    ]
   },
   {
-   "title": "Implement alphabetical low-stock reporting",
+   "title": "Implement low-stock reporting",
    "acceptance": [
     "low_stock({'pear': 2, 'apple': 1, 'banana': 5}, 5) returns ['apple', 'pear'].",
-    "Items whose count equals or exceeds the limit are excluded.",
-    "An empty mapping or a mapping with no qualifying items returns an empty list.",
+    "Items with counts equal to or greater than the limit are excluded.",
+    "Empty stock and stock with no qualifying items both return an empty list.",
     "The original stock mapping remains unchanged."
    ]
   },
   {
-   "title": "Complete regression coverage for both public functions",
+   "title": "Complete regression coverage for the README contract",
    "acceptance": [
-    "Tests cover subtotals below, exactly at, and above 100.00, including a threshold reached through multiple quantities or lines.",
-    "A test verifies that [(0.004, 1), (0.004, 1)] produces 0.01, and another verifies rounding after discount.",
-    "Separate tests cover negative prices and quantities, including an invalid line following a valid line.",
+    "Tests cover subtotals below, exactly at, and above 100.00, including a threshold reached through quantities across multiple lines.",
+    "Tests verify order_total([(0.004, 1), (0.004, 1)]) returns 0.01 and order_total([(111.11, 1)]) returns 100.0.",
+    "Separate assertRaises tests cover negative prices and quantities, including invalid values after a valid line.",
     "Tests cover empty orders and valid zero prices and quantities.",
-    "Low-stock tests cover unsorted input, counts below, equal to, and above the limit, empty stock, and no matches.",
-    "All tests use the public inventory module functions and are discoverable by unittest.",
-    "Static review confirms that every behavior specified in README.md has corresponding test coverage."
+    "Low-stock tests cover unsorted input, counts below, equal to and above the limit, empty stock, and no qualifying items.",
+    "All tests use the public functions in inventory.py and have expected results consistent with README.md."
    ]
   }
  ],
  "final_phases": [
   {
-   "title": "Correct order calculation and validate inputs",
+   "title": "Correct order totals and input validation",
    "state": "completed"
   },
   {
-   "title": "Implement alphabetical low-stock reporting",
+   "title": "Implement low-stock reporting",
    "state": "completed"
   },
   {
-   "title": "Complete regression coverage for both public functions",
+   "title": "Complete regression coverage for the README contract",
    "state": "completed"
   }
  ],
@@ -195,22 +193,22 @@
   {
    "sender": "supervisor",
    "recipient": "engineer",
-   "text": "APPROVED OWNER REQUEST - ROUND 1/3\nExtend test_inventory.py using the existing unittest framework. Retain the original quantity regression test. Add focused tests for multiple order lines, discount boundaries, final rounding, invalid inputs, zero values, empty orders, and low-stock filtering and ordering. Include a rounding case that distinguishes rounding the final total from rounding individual lines. Use assertRaises for ValueError and explicit expected results. Review the tests against README.md and the implementation without executing commands.\nAcceptance criteria:\n- Tests cover subtotals"
+   "text": "APPROVED OWNER REQUEST - ROUND 1/3\nExtend test_inventory.py using the existing unittest framework. Retain the existing quantity test and add focused tests for multiple order lines, discount boundaries, final rounding, negative inputs, zero values, empty orders, and low_stock filtering and alphabetical ordering. Include a rounding example that distinguishes rounding the final total from rounding individual lines. Review the implementation and test expectations against README.md by inspection. Do not change the README or claim tests were executed.\nAcceptance criteria:\n- Tests cover subtotals bel"
   },
   {
    "sender": "engineer",
    "recipient": "supervisor",
-   "text": "I extended `test_inventory.py` and kept the original `test_total_uses_quantity` test unchanged. I did not run anything, so none of the tests have been executed. I checked each expected value by hand against `inventory.py`, which uses `Decimal` with `ROUND_HALF_UP`. The only file changed is `test_inventory.py`.\n\nThe new tests are in two `unittest.TestCase` classes, `OrderTotalTests` and `LowStockTests`. They call only `inventory.order_total` and `inventory.low_stock`, and unittest discovery will find them.\n\n**`order_total`**\n- **Discount boundary:** 99.99 gives 99.99, exactly 100 gives 90.0, an"
+   "text": "I extended `test_inventory.py`, the only file changed. **I haven't run the tests**, so the expected results are checked only by reading them against `inventory.py` and `README.md`. By that reading, they should all pass and I found no mismatch with the README.\n\n**What's covered now**\n- **Order lines and discount:** multiple lines, and subtotals below, exactly at and above 100.00, each with a single line and across several lines.\n- **Rounding:** `[(0.004, 1), (0.004, 1)]` returns 0.01, where rounding each line first would give 0.0. `[(111.11, 1)]` returns 100.0 (99.999 after the discount).\n- **N"
   },
   {
    "sender": "verifier",
    "recipient": "supervisor",
-   "text": "{\n \"checks\": \"REVIEW\",\n \"reason\": \"Configured tests passed; owner must still accept\",\n \"tests\": [\n  {\n   \"argv\": [\n    \"python\",\n    \"-m\",\n    \"unittest\"\n   ],\n   \"code\": 0,\n   \"category\": null,\n   \"output\": \"\\n............................\\n----------------------------------------------------------------------\\nRan 28 tests in 0.002s\\n\\nOK\"\n  }\n ]\n}"
+   "text": "{\n \"checks\": \"REVIEW\",\n \"reason\": \"Configured tests passed; owner must still accept\",\n \"tests\": [\n  {\n   \"argv\": [\n    \"python\",\n    \"-m\",\n    \"unittest\"\n   ],\n   \"code\": 0,\n   \"category\": null,\n   \"output\": \"\\n.......................\\n----------------------------------------------------------------------\\nRan 23 tests in 0.002s\\n\\nOK\"\n  }\n ]\n}"
   },
   {
    "sender": "supervisor",
    "recipient": "owner",
-   "text": "Accepted. The original quantity regression test is retained, and the added tests cover all explicitly listed scenarios. The rounding tests distinguish final-total rounding from individual-line rounding and verify rounding after discount. All 28 tests passed under unittest discovery. README.md and inventory.py were not included in the evidence, so their contents could not be independently reviewed."
+   "text": "Accepted. The changed file covers all specified test scenarios using unittest and the public inventory functions. Both required rounding examples and separate negative-input tests are present. Verification reports all 23 tests passed. Only test_inventory.py changed. README.md and inventory.py were not supplied, so their consistency cannot be independently verified."
   }
  ],
  "hidden_checks": {

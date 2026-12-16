@@ -2,5 +2,10 @@
 8e2d46823a255b17a9f535b08e35193e1aeb972524765c194bb1de1a82676bb6  NEXUS-v0.8.0-x64-portable.zip
 build commit: c3c5aaad88d49dc1fe585900b6ba05944311a3ca (dirty tree: False)
 749eefdeb7f88ed143440a70b6e583318c0e3e799d91bbe81afb92f78b9cf805  NEXUS.exe (inside NEXUS-v0.8.0-x64-portable.zip / installed {app})
-0ad8205424cf48e4588d46f33e3fc6b29a2b221a9a5a23e553aad80699aaf8e5  supervisor-app-acceptance.json
+c2dd8bef0d094c8b153fb10c2103b677997248ee35358eecd2e8bea5f78b2dfb  supervisor-app-acceptance.json
 c6fef6827ab5b7fec1546e58bf43e05011a353eeb0cd4d7e2c8e360b7f2e3e1e  supervised-acceptance.json
+16b6b5da38a35cc427770b2a5cee64019f8719aedb8c8edab475ea5b0b4a9ed4  correction-acceptance.json
+06bd0befeeba4600f7d9079f52d56f90f0eb04af54c7939a44f7a53cfe1631b9  correction-acceptance-first-attempt.json
+b955bfdb28b8e7a48129de406334ae9496a10eb6137e2363f7cc56e29b3424fa  correction-acceptance-narrow-check-failure.json
+c24372c2fc34b2e40d7d5052cfe77b3c353e5ce5b555549479d635cf0e5f4c80  release-1.0.0-SHA256SUMS.txt
+fcef55460dfd1fb67bd148c791b04878ab78b165ec528e782481e683fd4d8a5d  release-1.0.0-contents.json

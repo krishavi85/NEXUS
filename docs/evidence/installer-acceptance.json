@@ -1,10 +1,10 @@
 {
-  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-inst-s6u5o9hq",
+  "work": "C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-inst-ofmbuhom",
   "results": [
     {
       "check": "precondition: no pre-existing NEXUS install",
       "ok": true,
-      "detail": ""
+      "detail": "clean"
     },
     {
       "check": "WebView2 missing -> installer refuses (non-zero exit)",
@@ -37,14 +37,14 @@
       "detail": ""
     },
     {
-      "check": "registered in Installed Apps: DisplayVersion 0.8.0",
+      "check": "registered in Installed Apps: DisplayVersion 1.0.0",
       "ok": true,
-      "detail": "0.8.0"
+      "detail": "1.0.0"
     },
     {
       "check": "registered: DisplayName",
       "ok": true,
-      "detail": "NEXUS 0.8.0"
+      "detail": "NEXUS 1.0.0"
     },
     {
       "check": "registered: InstallLocation",
@@ -82,14 +82,14 @@
       "detail": ""
     },
     {
-      "check": "installed exe reports 0.8.0",
+      "check": "installed exe reports 1.0.0",
       "ok": true,
-      "detail": "NEXUS 0.8.0 (commit c3c5aaad88)"
+      "detail": "NEXUS 1.0.0 (commit c6a20694f0)"
     },
     {
       "check": "BUILD IS STAMPED WITH CURRENT GIT HEAD (no stale artifact)",
       "ok": true,
-      "detail": "NEXUS 0.8.0 (commit c3c5aaad88) | HEAD c3c5aaad88"
+      "detail": "NEXUS 1.0.0 (commit c6a20694f0) | HEAD c6a20694f0"
     },
     {
       "check": "build was made from a clean tree",
@@ -99,7 +99,7 @@
     {
       "check": "console twin nexus-cli.exe prints version and exits",
       "ok": true,
-      "detail": "NEXUS 0.8.0 (commit c3c5aaad88)"
+      "detail": "NEXUS 1.0.0 (commit c6a20694f0)"
     },
     {
       "check": "nexus-cli shows destructive-restore refusal reason",
@@ -109,7 +109,7 @@
     {
       "check": "installed exe self-test passes (authenticated loopback)",
       "ok": true,
-      "detail": "{\n  \"version\": \"0.8.0\",\n  \"expected_version\": \"0.8.0\",\n  \"authenticated_ok\": true,\n  \"unauthenticated_status\": 403,\n  \"j"
+      "detail": "{\n  \"version\": \"1.0.0\",\n  \"expected_version\": \"1.0.0\",\n  \"authenticated_ok\": true,\n  \"unauthenticated_status\": 403,\n  \"j"
     },
     {
       "check": "uninstall removes app files",
@@ -137,9 +137,9 @@
       "detail": "0"
     },
     {
-      "check": "upgrade: DisplayVersion now 0.8.0",
+      "check": "upgrade: DisplayVersion now 1.0.0",
       "ok": true,
-      "detail": "0.8.0"
+      "detail": "1.0.0"
     },
     {
       "check": "upgrade: previous-version staging folder cleaned up",
@@ -149,7 +149,7 @@
     {
       "check": "pre-upgrade backup created by installer",
       "ok": true,
-      "detail": "['20261213-010659-pre-upgrade-from-0.7.9']"
+      "detail": "['20261216-213829-pre-upgrade-from-0.7.9']"
     },
     {
       "check": "pre-upgrade backup verifies",
@@ -177,12 +177,37 @@
       "detail": ""
     },
     {
+      "check": "0.8.0 installs",
+      "ok": true,
+      "detail": "(0, '0.8.0')"
+    },
+    {
+      "check": "0.8.0 -> 1.0.0 upgrade exit code 0",
+      "ok": true,
+      "detail": "(0, '1.0.0')"
+    },
+    {
+      "check": "0.8.0 -> 1.0.0 leaves database, registry and reports byte-identical",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "0.8.0 -> 1.0.0 makes a pre-upgrade backup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "0.8.0 history readable by 1.0.0",
+      "ok": true,
+      "detail": "{'integrity': 'ok', 'user_version': 1, 'tasks': 3, 'events': 3}"
+    },
+    {
       "check": "downgrade refused (non-zero exit)",
       "ok": true,
       "detail": "1"
     },
     {
-      "check": "downgrade left 0.8.0 installed",
+      "check": "downgrade left 1.0.0 installed",
       "ok": true,
       "detail": ""
     },
@@ -202,14 +227,14 @@
       "detail": "0"
     },
     {
-      "check": "rollback: previous 0.8.0 files restored byte-identical",
+      "check": "rollback: previous 1.0.0 files restored byte-identical",
       "ok": true,
       "detail": ""
     },
     {
-      "check": "rollback: Installed Apps still reports 0.8.0",
+      "check": "rollback: Installed Apps still reports 1.0.0",
       "ok": true,
-      "detail": "0.8.0"
+      "detail": "1.0.0"
     },
     {
       "check": "rollback: restored app still runs",
@@ -244,12 +269,12 @@
     {
       "check": "startup task writes HKCU Run entry when selected",
       "ok": true,
-      "detail": "\"C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-inst-s6u5o9hq\\app\\NEXUS.exe\""
+      "detail": "\"C:\\Users\\<user>\\AppData\\Local\\Temp\\nexus-inst-ofmbuhom\\app\\NEXUS.exe\""
     },
     {
       "check": "reinstall sees earlier backups + new pre-install backup",
       "ok": true,
-      "detail": "6"
+      "detail": "4"
     },
     {
       "check": "preserved database passes integrity check with history",
@@ -262,9 +287,14 @@
       "detail": ""
     },
     {
+      "check": "final cleanup verified: nothing left installed",
+      "ok": true,
+      "detail": "registry, shortcut and files all removed"
+    },
+    {
       "check": "REAL user data directory untouched (hash-identical)",
       "ok": true,
-      "detail": "279 files compared"
+      "detail": "1002 files compared"
     }
   ]
 }

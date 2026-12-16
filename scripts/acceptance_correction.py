@@ -132,7 +132,7 @@ def main():
         after = exchange[first_check + 1] if first_check is not None else ("", "", "")
         check("Codex's first review wrote a correction naming the injected defect",
               after[:2] == ("supervisor", "engineer") and after[2].startswith("Correction:") and
-              re.search(r"100|boundary|threshold|at least|or more", after[2], re.I), after[2])
+              re.search(r">=|100|boundary|threshold|at least|or more", after[2], re.I), after[2])
         sent = [m[2] for m in exchange if m[:2] == ("supervisor", "engineer") and "ROUND 2/" in m[2]]
         check("NEXUS sent that correction to Claude Code in round 2",
               bool(sent) and after[2].partition("Correction:")[2].strip()[:120] in sent[0])

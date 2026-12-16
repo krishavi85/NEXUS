@@ -25,6 +25,8 @@ Records are in [evidence](evidence):
 - The correction loop, with one **deliberately injected defect** that the tests could not catch: Codex named it,
   Claude Code fixed it, and the history was there after restarting the app (`correction-acceptance.json`).
   The harness ran the loop from source and used the packaged app for the restart check.
+  Two earlier runs are kept: a milder injection that the tests caught (`correction-acceptance-first-attempt.json`),
+  and one where the test's own keyword check was too narrow (`correction-acceptance-narrow-check-failure.json`).
 
 ## Read before you rely on it
 - **Containment is not complete isolation.** Claude Code, Codex and Git run outside the container, as you. Saved
