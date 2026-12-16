@@ -118,6 +118,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release view v0.8.0 2>$null | Out-Null
+          if ($LASTEXITCODE) {
+            # The 0.8.0 installer was never published here; the lifecycle step records that upgrade as SKIPPED.
+            Write-Host "::warning::SKIPPED: no v0.8.0 release in this repository, so the 0.8.0 upgrade is not tested by CI"
+            exit 0
+          }
           New-Item -ItemType Directory -Force build\previous-release | Out-Null
           gh release download v0.8.0 --pattern "NEXUS-Setup-v0.8.0-x64.exe" --pattern "SHA256SUMS.txt" --dir build\previous-release
           if ($LASTEXITCODE) { throw "could not fetch the v0.8.0 release" }

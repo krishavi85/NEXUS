@@ -116,10 +116,15 @@ class BrokerSecurityTests(Fixture):
         self.assertLess(r.duration, 12)
 
     def test_process_count_limit_enforced(self):
-        script = 'for /l %i in (1,1,8) do @start "" /b cmd /c "for /l %j in (1,1,2000000000) do @rem"'
-        r = self.run_in(script, max_processes=3, timeout=20)
+        # Count the children that actually ran. The job's own process count also includes the console host
+        # Windows adds outside the limit, and can lag behind an exiting parent.
+        script = ('for /l %%i in (1,1,8) do @start "" /b cmd /c "echo x> %s\\child%%i.txt & '
+                  'for /l %%j in (1,1,2000000000) do @rem"' % self.ws) + \
+                 ' & for /l %k in (1,1,3000000) do @rem'          # keep the parent alive while they start
+        r = self.run_in(script, max_processes=3, timeout=60)
         self.assertIn("quota", r.stderr.lower(), "the limit should have refused at least one child")
-        self.assertIn(r.orphans_terminated, (1, 2, 3), "8 children were started; without the limit they would all survive")
+        ran = sorted(p.name for p in self.ws.glob("child*.txt"))
+        self.assertIn(len(ran), (1, 2), "8 children were started; the parent and at most 2 may run: %s" % ran)
 
     def test_environment_is_default_deny(self):
         os.environ["OWNER_SECRET_CANARY"] = "CANARY_ENV_VALUE"
